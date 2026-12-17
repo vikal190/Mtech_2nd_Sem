@@ -1,0 +1,5782 @@
+WEBVTT
+
+26905159-5225-4b6d-b3bf-8441662d71c4/6-0
+00:00:13.478 --> 00:00:14.678
+<v LOKESH S .>Anu Kumar, Sir. Good morning.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/18-0
+00:01:18.358 --> 00:01:20.198
+<v LOKESH S .>Karan Kumar Sir, do I am audible?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/22-0
+00:01:41.398 --> 00:01:43.398
+<v LOKESH S .>Kindly confirm I am audible, sir.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/49-0
+00:03:45.958 --> 00:03:50.678
+<v LOKESH S .>Good morning, Kasif, Sir. Good morning,
+Ben Johnson, Sir. I hope I am audible.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/51-0
+00:03:59.638 --> 00:04:01.318
+<v LOKESH S .>Sir, do confirm me, Sir, I am audible.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/52-0
+00:04:07.798 --> 00:04:08.198
+<v LOKESH S .>Thank you.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/53-0
+00:04:10.678 --> 00:04:13.958
+<v LOKESH S .>So we'll wait for a minute,
+then we'll start the session.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/54-0
+00:04:16.278 --> 00:04:21.423
+<v LOKESH S .>So today we will be thank you.
+So today we will be discussing about the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/54-1
+00:04:21.423 --> 00:04:25.710
+<v LOKESH S .>deadlock avoidance which we didn't cover
+in the last weeks.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/54-2
+00:04:25.710 --> 00:04:30.139
+<v LOKESH S .>So then we are going to discuss about
+paging paging concepts,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/54-3
+00:04:30.139 --> 00:04:34.212
+<v LOKESH S .>including segmentations,
+then different page replacement</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/54-4
+00:04:34.212 --> 00:04:34.998
+<v LOKESH S .>algorithms.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/55-0
+00:04:35.798 --> 00:04:41.598
+<v LOKESH S .>So this is the primary agenda.
+This We'll start in a minute.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/67-0
+00:05:32.038 --> 00:05:32.918
+<v LOKESH S .>Start the session.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/70-0
+00:05:51.798 --> 00:05:54.252
+<v LOKESH S .>I have shared my screen.
+I hope it is visible.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/70-1
+00:05:54.252 --> 00:05:56.758
+<v LOKESH S .>You can show show thumbs up symbol.
+What is it?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/71-0
+00:05:58.278 --> 00:05:59.638
+<v LOKESH S .>Or you can unmute and respond.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/72-0
+00:06:06.358 --> 00:06:08.038
+<v LOKESH S .>I have shared myself visible.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/73-0
+00:06:12.758 --> 00:06:13.118
+<v LOKESH S .>Thank you.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/74-0
+00:06:14.518 --> 00:06:18.451
+<v LOKESH S .>Thank you, sir.
+So last week we started with process</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/74-1
+00:06:18.451 --> 00:06:21.567
+<v LOKESH S .>coordination,
+and then we discussed about</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/74-2
+00:06:21.567 --> 00:06:27.578
+<v LOKESH S .>synchronization like inclination hardware,
+some of force, deadlock system model,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/74-3
+00:06:27.578 --> 00:06:31.733
+<v LOKESH S .>deadlock characterizations,
+method for having deadlock,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/74-4
+00:06:31.733 --> 00:06:34.998
+<v LOKESH S .>deadlock prevention.
+So up to this we have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/75-0
+00:06:35.158 --> 00:06:43.142
+<v LOKESH S .>Done so until deadlock prevention,
+so necessarily like in 4 ways that we can</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/75-1
+00:06:43.142 --> 00:06:49.052
+<v LOKESH S .>do deadlock prevention,
+like no preemption, subtle wait,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/75-2
+00:06:49.052 --> 00:06:50.918
+<v LOKESH S .>mutual exclusions.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/76-0
+00:06:52.758 --> 00:06:56.370
+<v LOKESH S .>So,
+these are the common ways that we will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/76-1
+00:06:56.370 --> 00:06:59.903
+<v LOKESH S .>primarily will be handling the deadlock.
+OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/76-2
+00:06:59.903 --> 00:07:03.751
+<v LOKESH S .>now the problem is like we need to avoid
+it. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/76-3
+00:07:03.751 --> 00:07:10.268
+<v LOKESH S .>so prevention is like entirely we are not
+allowing any follow anything towards the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/76-4
+00:07:10.268 --> 00:07:11.838
+<v LOKESH S .>deadlock occurrence.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-0
+00:07:12.118 --> 00:07:14.552
+<v LOKESH S .>Okay,
+so it means when we try we will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-1
+00:07:14.552 --> 00:07:17.223
+<v LOKESH S .>preventing a deadlock completely
+prevention,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-2
+00:07:17.223 --> 00:07:21.794
+<v LOKESH S .>but during this cases whatever the
+resources that we have so that may not be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-3
+00:07:21.794 --> 00:07:24.762
+<v LOKESH S .>completely utilization okay,
+completely utilized.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-4
+00:07:24.762 --> 00:07:29.571
+<v LOKESH S .>So deadlock prevention primarily so it
+ready it will prevent the deadlock but it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/77-5
+00:07:29.571 --> 00:07:32.598
+<v LOKESH S .>will it will not effectively utilize the
+resource.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/79-0
+00:07:33.478 --> 00:07:36.297
+<v LOKESH S .>So,
+making sure that effective utilization of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/79-1
+00:07:36.297 --> 00:07:40.710
+<v LOKESH S .>the resources in case when it is doing
+effective resources utilization,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/79-2
+00:07:40.710 --> 00:07:43.897
+<v LOKESH S .>then we need to check whether the
+deadlock appears.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/79-3
+00:07:43.897 --> 00:07:48.800
+<v LOKESH S .>If a deadlock appears like what way that
+we can avoid like it is also a type of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/79-4
+00:07:48.800 --> 00:07:51.558
+<v LOKESH S .>prevention like how we can able to avoid
+it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-0
+00:07:51.958 --> 00:07:56.270
+<v LOKESH S .>So first we are going to start with
+deadlock avoidance that is a bankers</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-1
+00:07:56.270 --> 00:08:00.405
+<v LOKESH S .>algorithm, then deadlock reductions,
+then recovery from the deadlock.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-2
+00:08:00.405 --> 00:08:04.422
+<v LOKESH S .>So we have some conceptual algorithm,
+one is like tested algorithm.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-3
+00:08:04.422 --> 00:08:07.198
+<v LOKESH S .>And then if in case if there is a new
+request,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-4
+00:08:07.198 --> 00:08:11.569
+<v LOKESH S .>how you will handle the new request that
+algorithm we have along with the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/81-5
+00:08:11.569 --> 00:08:12.278
+<v LOKESH S .>problematic.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/82-0
+00:08:13.958 --> 00:08:15.078
+<v LOKESH S .>Just general.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-0
+00:08:17.158 --> 00:08:21.653
+<v LOKESH S .>Problem in bankers algorithm.
+So then we have a recovery from the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-1
+00:08:21.653 --> 00:08:24.990
+<v LOKESH S .>deadlock.
+So then we are going to start with the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-2
+00:08:24.990 --> 00:08:29.008
+<v LOKESH S .>memory management,
+memory management strategy swapping and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-3
+00:08:29.008 --> 00:08:32.140
+<v LOKESH S .>paging.
+So we will try to cover this at until</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-4
+00:08:32.140 --> 00:08:35.341
+<v LOKESH S .>paging.
+Then we have majorly segmentation page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/83-5
+00:08:35.341 --> 00:08:36.158
+<v LOKESH S .>replacement.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/84-0
+00:08:36.758 --> 00:08:40.722
+<v LOKESH S .>So page replacement algorithm like page
+hit, page miscalculation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/84-1
+00:08:40.722 --> 00:08:44.446
+<v LOKESH S .>So we have 3 different types.
+So here also like the approach,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/84-2
+00:08:44.446 --> 00:08:49.432
+<v LOKESH S .>conceptual approach and this is also very
+important. So then paging, segmentation,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/84-3
+00:08:49.432 --> 00:08:54.297
+<v LOKESH S .>all these are all important so that we
+are going to deal with so paging and page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/84-4
+00:08:54.297 --> 00:08:55.318
+<v LOKESH S .>replacement like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/85-0
+00:08:55.478 --> 00:09:00.759
+<v LOKESH S .>I will try to complete like I will try to
+complete maximum this week.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/85-1
+00:09:00.759 --> 00:09:06.794
+<v LOKESH S .>Next week we will have this and we have a
+quick revision what are the important</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/85-2
+00:09:06.794 --> 00:09:12.678
+<v LOKESH S .>topics that actually required for the
+contact session one to 8 regarding the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/87-0
+00:09:15.078 --> 00:09:18.749
+<v LOKESH S .>Architecture part regarding addressing
+board part,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/87-1
+00:09:18.749 --> 00:09:23.283
+<v LOKESH S .>then we have like the calculation of CPI,
+calculation of MIPS,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/87-2
+00:09:23.283 --> 00:09:29.040
+<v LOKESH S .>calculation of Ambros law, and so on.
+So all this will have a quick relation so</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/87-3
+00:09:29.040 --> 00:09:33.358
+<v LOKESH S .>that helps you to quickly recollect what
+are the important.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/88-0
+00:09:34.438 --> 00:09:38.114
+<v LOKESH S .>Parts of for the contact session from the
+contact session one to 8,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/88-1
+00:09:38.114 --> 00:09:41.196
+<v LOKESH S .>and it is primarily important for
+examination too. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/88-2
+00:09:41.196 --> 00:09:43.358
+<v LOKESH S .>so that we will be covering in the next.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/91-0
+00:09:53.878 --> 00:09:58.674
+<v LOKESH S .>So last week where we start this like we
+have done with the general minimum</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/91-1
+00:09:58.674 --> 00:10:02.964
+<v LOKESH S .>requirement and then current allocation.
+So this part we have done.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/91-2
+00:10:02.964 --> 00:10:07.444
+<v LOKESH S .>So then we started the deadlock avoidance.
+So deadlock avoidance list,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/91-3
+00:10:07.444 --> 00:10:11.798
+<v LOKESH S .>we need to make the system as a safe
+state and we need to avoid the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/92-0
+00:10:11.838 --> 00:10:12.198
+<v LOKESH S .>Yeah.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/94-0
+00:10:13.718 --> 00:10:17.700
+<v LOKESH S .>Unsafe state part OK,
+so for the first we just started with the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/94-1
+00:10:17.700 --> 00:10:22.554
+<v LOKESH S .>resource allocation graph. Generally,
+how the resource allocation graph helps</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/94-2
+00:10:22.554 --> 00:10:27.345
+<v LOKESH S .>you to avoid the resources. Actually,
+it should be a DAC like direct acyclic</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/94-3
+00:10:27.345 --> 00:10:32.198
+<v LOKESH S .>graph should be there if it is a cyclic
+by default deadlock at last point so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/95-0
+00:10:32.438 --> 00:10:36.422
+<v LOKESH S .>At the same time,
+when the request and resources it doesn't</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/95-1
+00:10:36.422 --> 00:10:39.676
+<v LOKESH S .>deadlock,
+which process we will be removing from</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/95-2
+00:10:39.676 --> 00:10:43.660
+<v LOKESH S .>the request so that we can able to
+allocate it for further.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/95-3
+00:10:43.660 --> 00:10:48.507
+<v LOKESH S .>So we will discuss it in that in detail
+also. So, bankers algorithm. So,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/95-4
+00:10:48.507 --> 00:10:52.358
+<v LOKESH S .>bankers algorithm is a is a deadlock
+avoidance algorithm.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/96-0
+00:10:52.998 --> 00:10:56.428
+<v LOKESH S .>Primarily we will be using in operating
+system.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/96-1
+00:10:56.428 --> 00:11:01.858
+<v LOKESH S .>So like why we requires like it need to
+ensure that the system resource are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/96-2
+00:11:01.858 --> 00:11:07.788
+<v LOKESH S .>system allocated resource to any process
+only when the allocation keeps the system</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/96-3
+00:11:07.788 --> 00:11:11.860
+<v LOKESH S .>in a safe state.
+So only when we want to make the system</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/96-4
+00:11:11.860 --> 00:11:13.718
+<v LOKESH S .>as a safe state then only.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/97-0
+00:11:13.958 --> 00:11:17.078
+<v LOKESH S .>We need to allocate simply like to
+maintain the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/98-0
+00:11:19.958 --> 00:11:25.939
+<v LOKESH S .>To maintain the system is in a safe state,
+so we required the deadlock avoidance.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/98-1
+00:11:25.939 --> 00:11:31.702
+<v LOKESH S .>So like it has to ensure that the system
+allocate the resources to the process</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/98-2
+00:11:31.702 --> 00:11:37.683
+<v LOKESH S .>only when the allocate keeps the system
+in a safe state repeatedly, I am telling.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/98-3
+00:11:37.683 --> 00:11:41.184
+<v LOKESH S .>So it actually proposed by the digisters,
+okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/98-4
+00:11:41.184 --> 00:11:44.758
+<v LOKESH S .>the author digisters like a digisters
+algorithm.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/99-0
+00:11:44.838 --> 00:11:48.998
+<v LOKESH S .>May study in a data structure, right?
+So he only proposed this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/101-0
+00:11:51.078 --> 00:11:57.558
+<v LOKESH S .>Method called bankers algorithm.
+So why the term bankers algorithm is it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/101-1
+00:11:57.558 --> 00:12:03.594
+<v LOKESH S .>is actually an applications application
+from a bankers perspective.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/101-2
+00:12:03.594 --> 00:12:10.518
+<v LOKESH S .>So based upon that only the algorithm
+that's different. Consider for example.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/102-0
+00:12:11.278 --> 00:12:17.442
+<v LOKESH S .>In any environment of in any environment
+in the organizations or computers,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/102-1
+00:12:17.442 --> 00:12:20.118
+<v LOKESH S .>the process P1 needs the printer.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/103-0
+00:12:22.278 --> 00:12:25.508
+<v LOKESH S .>Okay,
+process P1 person or a process need up</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/103-1
+00:12:25.508 --> 00:12:29.671
+<v LOKESH S .>need to use a printer.
+Then process P2 also he may needs,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/103-2
+00:12:29.671 --> 00:12:33.260
+<v LOKESH S .>for example,
+he may need the scanner as a source.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/103-3
+00:12:33.260 --> 00:12:39.146
+<v LOKESH S .>So this will be will be calling it as a,
+we will be keeping it as a source and we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/103-4
+00:12:39.146 --> 00:12:40.438
+<v LOKESH S .>will keep it as a.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/104-0
+00:12:41.638 --> 00:12:50.838
+<v LOKESH S .>Process now a process it may require both
+printer and scanner.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/105-0
+00:12:53.238 --> 00:12:56.262
+<v LOKESH S .>For example, okay,
+so printer under scanner.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/105-1
+00:12:56.262 --> 00:13:01.638
+<v LOKESH S .>Now you tell me how you will allocate
+these resources with the proper planning.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/106-0
+00:13:03.238 --> 00:13:05.638
+<v LOKESH S .>How will we can allocate the resources?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/107-0
+00:13:06.918 --> 00:13:11.104
+<v LOKESH S .>Without any deadlock,
+I need to allocate the resources which</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/107-1
+00:13:11.104 --> 00:13:16.662
+<v LOKESH S .>may be held by the process P1 is using P
+printer or process P2 is using scanner.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/107-2
+00:13:16.662 --> 00:13:20.162
+<v LOKESH S .>But without any deadlock with the proper
+planning,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/107-3
+00:13:20.162 --> 00:13:22.838
+<v LOKESH S .>I need to allocate how we can allocate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/108-0
+00:13:26.358 --> 00:13:26.838
+<v LOKESH S .>Anyone?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/110-0
+00:13:38.598 --> 00:13:39.718
+<v LOKESH S .>How we can allocate?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/111-0
+00:13:46.918 --> 00:13:50.375
+<v LOKESH S .>What is the mechanism to allocate?
+I need to allocate so that the deadlock</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/111-1
+00:13:50.375 --> 00:13:51.158
+<v LOKESH S .>should not occur.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/112-0
+00:14:01.398 --> 00:14:02.758
+<v LOKESH S .>Yes, how we like it?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/113-0
+00:14:08.518 --> 00:14:13.218
+<v LOKESH S .>So I just tell me like what we need to
+check before allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/113-1
+00:14:13.218 --> 00:14:17.257
+<v LOKESH S .>Process P1 is requesting,
+process speed is requesting,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/113-2
+00:14:17.257 --> 00:14:22.544
+<v LOKESH S .>process P3 is also requesting.
+So what we will allocate or what we will</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/113-3
+00:14:22.544 --> 00:14:25.701
+<v LOKESH S .>check,
+what we need to check before we are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/113-4
+00:14:25.701 --> 00:14:28.198
+<v LOKESH S .>allocating the printer or scanner.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/114-0
+00:14:28.518 --> 00:14:29.158
+<v LOKESH S .>To system.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/115-0
+00:14:36.918 --> 00:14:38.518
+<v LOKESH S .>We can unmute and respond.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/119-0
+00:14:58.358 --> 00:15:03.637
+<v LOKESH S .>So whenever we allocate,
+whenever whenever we are allocating a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/119-1
+00:15:03.637 --> 00:15:07.743
+<v LOKESH S .>resources,
+make sure that it could it may go for</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/119-2
+00:15:07.743 --> 00:15:12.519
+<v LOKESH S .>unsafe state, okay,
+before like when you are allocating,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/119-3
+00:15:12.519 --> 00:15:17.798
+<v LOKESH S .>there is a possibility of going for
+unsafe state. So whenever.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/120-0
+00:15:17.958 --> 00:15:20.971
+<v LOKESH S .>Any algorithm or whenever there is a
+request,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/120-1
+00:15:20.971 --> 00:15:26.212
+<v LOKESH S .>the algorithm has to check whether the
+allocated resource to your process would</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/120-2
+00:15:26.212 --> 00:15:30.994
+<v LOKESH S .>lead unsafe state before a granting
+request. So I can grant the request.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/120-3
+00:15:30.994 --> 00:15:35.841
+<v LOKESH S .>Before the granting the request,
+you analyse the resources or you observe</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/120-4
+00:15:35.841 --> 00:15:36.758
+<v LOKESH S .>the resources.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/121-0
+00:15:37.078 --> 00:15:41.930
+<v LOKESH S .>Or allocate the resource to the process
+only when it is in a safe safe.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/121-1
+00:15:41.930 --> 00:15:46.310
+<v LOKESH S .>So allocating granting the request then
+checking is a wrong way,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/121-2
+00:15:46.310 --> 00:15:51.027
+<v LOKESH S .>then we need to recover from the deadlock.
+So before granting itself,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/121-3
+00:15:51.027 --> 00:15:55.204
+<v LOKESH S .>you need to allocate.
+So that is the major thing that we need</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/121-4
+00:15:55.204 --> 00:15:55.878
+<v LOKESH S .>to handle.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/122-0
+00:15:56.198 --> 00:16:01.606
+<v LOKESH S .>So likewise for that we have to maintain
+a safe space in a bankers algorithm based</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/122-1
+00:16:01.606 --> 00:16:06.427
+<v LOKESH S .>upon number of process they request and
+how many resources are allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/122-2
+00:16:06.427 --> 00:16:11.314
+<v LOKESH S .>So we need to completely avoid the
+deadlock when the multiple instance are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/122-3
+00:16:11.314 --> 00:16:14.116
+<v LOKESH S .>requested.
+So for this we have 2 different</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/122-4
+00:16:14.116 --> 00:16:15.158
+<v LOKESH S .>algorithms like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/123-0
+00:16:15.398 --> 00:16:20.701
+<v LOKESH S .>We have save state algorithm and if there
+is a new request, how we will handle.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/123-1
+00:16:20.701 --> 00:16:25.871
+<v LOKESH S .>So primarily like the it helps you to
+understand how many processes are there</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/123-2
+00:16:25.871 --> 00:16:28.987
+<v LOKESH S .>and how many resources are there.
+For example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/123-3
+00:16:28.987 --> 00:16:33.958
+<v LOKESH S .>how we will be providing is like we will
+be providing Max Max is equal to.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/125-0
+00:16:34.598 --> 00:16:38.955
+<v LOKESH S .>N into M,
+so n is the number of n is the number of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/125-1
+00:16:38.955 --> 00:16:39.638
+<v LOKESH S .>process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/127-0
+00:16:41.318 --> 00:16:41.878
+<v LOKESH S .>M is the...</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/128-0
+00:16:45.238 --> 00:16:47.318
+<v LOKESH S .>N is the number of process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/129-0
+00:16:51.318 --> 00:16:55.958
+<v LOKESH S .>So M is the number of resources.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/130-0
+00:16:58.158 --> 00:17:03.226
+<v LOKESH S .>Resources, number of resources available.
+So we will be representing in a matrix</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/130-1
+00:17:03.226 --> 00:17:07.356
+<v LOKESH S .>form or 2 dimensional array.
+So it show you the maximum number of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/130-2
+00:17:07.356 --> 00:17:11.485
+<v LOKESH S .>resources required for each process.
+Then allocation is N into M.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/130-3
+00:17:11.485 --> 00:17:16.052
+<v LOKESH S .>So here this is also a matrix which
+indicates number of resource already</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/130-4
+00:17:16.052 --> 00:17:16.678
+<v LOKESH S .>allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/131-0
+00:17:17.078 --> 00:17:21.539
+<v LOKESH S .>For each process, OK,
+so allocations says like I have I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/131-1
+00:17:21.539 --> 00:17:27.275
+<v LOKESH S .>required 10, my maximum requirement is 10,
+my current requirement is 5.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/131-2
+00:17:27.275 --> 00:17:31.019
+<v LOKESH S .>So already allocation already allocation
+is 5.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/131-3
+00:17:31.019 --> 00:17:35.958
+<v LOKESH S .>So 5 is already allocated remaining 5I am
+having so 10 minus.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/132-0
+00:17:36.278 --> 00:17:37.398
+<v LOKESH S .>Allocation like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/133-0
+00:17:38.838 --> 00:17:45.382
+<v LOKESH S .>Max minus allocation so I required the
+current so this is called as a need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/133-1
+00:17:45.382 --> 00:17:51.322
+<v LOKESH S .>So this is called as a need.
+So the need is right so it will mention</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/133-2
+00:17:51.322 --> 00:17:58.038
+<v LOKESH S .>like the how my how what is my request
+how many allocations are already done.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/134-0
+00:17:58.278 --> 00:18:01.645
+<v LOKESH S .>Okay,
+and still what I need to like how many</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/134-1
+00:18:01.645 --> 00:18:06.358
+<v LOKESH S .>allocation I need to consider.
+So that is the allocation part.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/135-0
+00:18:07.758 --> 00:18:10.635
+<v LOKESH S .>So next I require need how many process,
+sorry,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/135-1
+00:18:10.635 --> 00:18:15.610
+<v LOKESH S .>how many process that I need to allocate.
+So that is also we will be mentioning in</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/135-2
+00:18:15.610 --> 00:18:19.865
+<v LOKESH S .>the matrix form that is 2 dimensional,
+then I require number of users.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/135-3
+00:18:19.865 --> 00:18:23.701
+<v LOKESH S .>Then what is the available?
+So what is the current available of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/135-4
+00:18:23.701 --> 00:18:26.758
+<v LOKESH S .>resources are available so that I can
+request? so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/136-0
+00:18:27.238 --> 00:18:30.878
+<v LOKESH S .>When I request,
+I will be allocating the request.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/136-1
+00:18:30.878 --> 00:18:36.119
+<v LOKESH S .>So what are the major things I need to
+check before I grant? As I said,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/136-2
+00:18:36.119 --> 00:18:40.123
+<v LOKESH S .>like before I grant,
+we need to check how the grant is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/136-3
+00:18:40.123 --> 00:18:43.326
+<v LOKESH S .>happened.
+So far that we need to check a an</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/136-4
+00:18:43.326 --> 00:18:46.238
+<v LOKESH S .>algorithm used to determine whether the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/137-0
+00:18:46.478 --> 00:18:52.672
+<v LOKESH S .>First can be in a safely granted state.
+Okay, it need to make in a safe state.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/137-1
+00:18:52.672 --> 00:18:59.257
+<v LOKESH S .>So what is the first thing that I need to
+do is I need to check first this whatever</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/137-2
+00:18:59.257 --> 00:19:00.198
+<v LOKESH S .>the request.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/138-0
+00:19:01.678 --> 00:19:04.773
+<v LOKESH S .>You are done.
+Whatever the request you have done,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/138-1
+00:19:04.773 --> 00:19:08.177
+<v LOKESH S .>whether the request is less than or equal
+to need, OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/138-2
+00:19:08.177 --> 00:19:11.333
+<v LOKESH S .>whether the request is less than or equal
+to need,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/138-3
+00:19:11.333 --> 00:19:14.551
+<v LOKESH S .>but first we need to remember whatever
+the request,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/138-4
+00:19:14.551 --> 00:19:17.398
+<v LOKESH S .>the request should be less than the
+actually.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/139-0
+00:19:19.478 --> 00:19:20.998
+<v LOKESH S .>The second is...</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/140-0
+00:19:24.918 --> 00:19:28.438
+<v LOKESH S .>The first what we discussed in previous
+slide is a rig post.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/141-0
+00:19:30.998 --> 00:19:33.238
+<v LOKESH S .>Should be lesson need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/142-0
+00:19:35.878 --> 00:19:40.022
+<v LOKESH S .>Second is the request.
+What you are doing that should be less</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/142-1
+00:19:40.022 --> 00:19:44.365
+<v LOKESH S .>than or equal to available,
+so it should be always less than the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/142-2
+00:19:44.365 --> 00:19:46.838
+<v LOKESH S .>available. So this is the second one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/143-0
+00:19:49.958 --> 00:19:55.793
+<v LOKESH S .>The next is like we have 3 things. First,
+what we need to do is like we need to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/143-1
+00:19:55.793 --> 00:20:01.627
+<v LOKESH S .>find need minus available minus request
+allocation plus request then need minus</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/143-2
+00:20:01.627 --> 00:20:05.711
+<v LOKESH S .>request. Okay,
+first we need to calculate the need need</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/143-3
+00:20:05.711 --> 00:20:08.118
+<v LOKESH S .>is equal to Max minus allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/144-0
+00:20:10.678 --> 00:20:14.838
+<v LOKESH S .>Suppose we need to calculate need.
+Need is equal to max minus.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/145-0
+00:20:16.038 --> 00:20:16.758
+<v LOKESH S .>Allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/148-0
+00:20:30.198 --> 00:20:35.376
+<v LOKESH S .>Need is equal to Max minus allocation
+first we need to calculate the need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/148-1
+00:20:35.376 --> 00:20:40.139
+<v LOKESH S .>So then we need to do need minus request.
+OK, so that is allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/148-2
+00:20:40.139 --> 00:20:45.731
+<v LOKESH S .>Then we need to once you calculate the
+need then allocation plus request OK then</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/148-3
+00:20:45.731 --> 00:20:48.078
+<v LOKESH S .>available minus request. So we'll.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/150-0
+00:20:48.198 --> 00:20:51.876
+<v LOKESH S .>See this formula how we are going to
+substitute. Do remember the formula.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/150-1
+00:20:51.876 --> 00:20:54.361
+<v LOKESH S .>So available is equal to available minus
+request,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/150-2
+00:20:54.361 --> 00:20:58.038
+<v LOKESH S .>allocation is equal to allocation plus
+request, need is equal to need 34.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/151-0
+00:20:59.638 --> 00:21:05.029
+<v LOKESH S .>It has to satisfy so request should be
+less than available and request should be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/151-1
+00:21:05.029 --> 00:21:09.488
+<v LOKESH S .>less than or equal to need. Okay,
+I need to check that safe of the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/151-2
+00:21:09.488 --> 00:21:14.412
+<v LOKESH S .>algorithm when we are allocating.
+So first we need to check the algorithm</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/151-3
+00:21:14.412 --> 00:21:19.936
+<v LOKESH S .>the approach like whether it is in safe
+state. So whenever you allocate algorithm,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/151-4
+00:21:19.936 --> 00:21:22.598
+<v LOKESH S .>the algorithm should be in a safe state.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/152-0
+00:21:22.918 --> 00:21:27.504
+<v LOKESH S .>So it means it need to return proof.
+So first we will check whether the work</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/152-1
+00:21:27.504 --> 00:21:31.495
+<v LOKESH S .>equal to equal to available.
+If it is equal to equal to available,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/152-2
+00:21:31.495 --> 00:21:35.247
+<v LOKESH S .>so finish is equal to false.
+If I such that F finish is false,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/152-3
+00:21:35.247 --> 00:21:39.058
+<v LOKESH S .>I need to check whether the need is less
+than or equal to work.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/152-4
+00:21:39.058 --> 00:21:41.798
+<v LOKESH S .>If it is less than fine. So if no,
+I need to.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/153-0
+00:21:42.278 --> 00:21:46.800
+<v LOKESH S .>May I is found jump to the step 4.
+So where I will do work is equal to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/153-1
+00:21:46.800 --> 00:21:49.666
+<v LOKESH S .>workplace allocation then finish it
+becomes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/153-2
+00:21:49.666 --> 00:21:52.596
+<v LOKESH S .>So this is the state that we will be
+getting.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/153-3
+00:21:52.596 --> 00:21:55.398
+<v LOKESH S .>So this is a quick recall the 2
+algorithms.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/154-0
+00:21:59.598 --> 00:22:00.998
+<v LOKESH S .>So I'll go again on this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/155-0
+00:22:05.358 --> 00:22:07.638
+<v LOKESH S .>Save state algorithm algorithm.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/156-0
+00:22:10.118 --> 00:22:13.038
+<v LOKESH S .>Who is resource a request algorithm?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/157-0
+00:22:14.998 --> 00:22:18.278
+<v LOKESH S .>So as first is check with this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/158-0
+00:22:21.238 --> 00:22:24.506
+<v LOKESH S .>Request algorithm, sorry,
+resource request algorithm.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/158-1
+00:22:24.506 --> 00:22:29.166
+<v LOKESH S .>So then we will need to check with the
+safe state whether the system is in a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/158-2
+00:22:29.166 --> 00:22:32.313
+<v LOKESH S .>safe state.
+So in which safe state I will grant the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/158-3
+00:22:32.313 --> 00:22:36.912
+<v LOKESH S .>request? If there is unsafe state,
+I need to return the system is in unsafe</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/158-4
+00:22:36.912 --> 00:22:37.638
+<v LOKESH S .>state. Okay.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/159-0
+00:22:40.478 --> 00:22:43.158
+<v LOKESH S .>So we will start with the problem.
+Do listen.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/165-0
+00:23:11.558 --> 00:23:12.358
+<v LOKESH S .>So consider.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/166-0
+00:23:16.118 --> 00:23:22.711
+<v LOKESH S .>So these are the process P0, P1, P2, P3,
+P4. So allocation for A.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/166-1
+00:23:22.711 --> 00:23:28.905
+<v LOKESH S .>So this is each and every A,
+Bc are a separate instant in the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/166-2
+00:23:28.905 --> 00:23:35.598
+<v LOKESH S .>allocation. This it is not 102,
+it is not 102, it is one separate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/167-0
+00:23:35.958 --> 00:23:44.042
+<v LOKESH S .>One separate for A is one for B it is one
+for C it is one for a process P1 the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/167-1
+00:23:44.042 --> 00:23:50.386
+<v LOKESH S .>allocation for A is to B is 12.
+So likewise for maximum okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/167-2
+00:23:50.386 --> 00:23:57.958
+<v LOKESH S .>so for maximum requirement is like 44 for
+A, 3 for B&amp;c for a process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/168-0
+00:23:57.998 --> 00:24:04.867
+<v LOKESH S .>Zero so read as individual digits of
+individual numbers OK for a process P0</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/168-1
+00:24:04.867 --> 00:24:11.826
+<v LOKESH S .>ABC for process P1 ABC is 322 like this
+individual I need to read so current</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/168-2
+00:24:11.826 --> 00:24:17.158
+<v LOKESH S .>available is this ABC.
+So this is for a I can allocate to.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/169-0
+00:24:17.318 --> 00:24:23.131
+<v LOKESH S .>For Bi can allocate one and see zero.
+So this is actual available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/169-1
+00:24:23.131 --> 00:24:29.292
+<v LOKESH S .>The first important formula like first we
+need to identify need. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/169-2
+00:24:29.292 --> 00:24:34.758
+<v LOKESH S .>so what is the need?
+So need is equal to max minus allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/170-0
+00:24:36.518 --> 00:24:44.630
+<v LOKESH S .>Max minus allocation first we need to
+identify always we need to identify the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/170-1
+00:24:44.630 --> 00:24:48.686
+<v LOKESH S .>name.
+So this is my Max and this is my</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/170-2
+00:24:48.686 --> 00:24:54.198
+<v LOKESH S .>allocations.
+So I just write here like so process P0</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/170-3
+00:24:54.198 --> 00:24:55.758
+<v LOKESH S .>Max is 44 1 is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/171-0
+00:24:57.798 --> 00:25:01.958
+<v LOKESH S .>4 1 is 3.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/172-0
+00:25:03.558 --> 00:25:12.035
+<v LOKESH S .>3 - 1 this Max minus allocation.
+So Max is 44 - 1 and then Max is 3 - 1</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/172-1
+00:25:12.035 --> 00:25:20.041
+<v LOKESH S .>and 3 - 2. So you will have 3,
+you will be having 2 and you will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/172-2
+00:25:20.041 --> 00:25:22.278
+<v LOKESH S .>having one. So 321.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/173-0
+00:25:22.438 --> 00:25:27.328
+<v LOKESH S .>So this is A, this is B,
+this is C and it is a need. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/173-1
+00:25:27.328 --> 00:25:32.562
+<v LOKESH S .>so this is the need.
+So her process 30 need is 3 to one, OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/173-2
+00:25:32.562 --> 00:25:37.194
+<v LOKESH S .>because it is these are the already
+allocated values,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/173-3
+00:25:37.194 --> 00:25:41.398
+<v LOKESH S .>this is the maximum allocation.
+So remaining is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/174-0
+00:25:41.518 --> 00:25:54.395
+<v LOKESH S .>4 - 133 - 12 and 3 - 2 is one.
+So process T1 likewise I need to compare</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/174-1
+00:25:54.395 --> 00:25:57.078
+<v LOKESH S .>3 - 21212 - 20.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/175-0
+00:25:59.318 --> 00:26:06.928
+<v LOKESH S .>Then process P3 we have 9 4 it is 50 02
+11.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/175-1
+00:26:06.928 --> 00:26:17.478
+<v LOKESH S .>So for P4 sorry P1 sorry this is P2 so
+this is P3 so P3 7 0.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/176-0
+00:26:17.998 --> 00:26:18.358
+<v LOKESH S .>Sava.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/177-0
+00:26:22.278 --> 00:26:25.478
+<v LOKESH S .>5 - 2 is 33 - 0 is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/178-0
+00:26:27.238 --> 00:26:27.718
+<v LOKESH S .>3.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/179-0
+00:26:32.358 --> 00:26:39.527
+<v LOKESH S .>7 - 075 - 2 is 33 - 0 is 3.
+The last one is P4 the process P4 so 01 -</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/179-1
+00:26:39.527 --> 00:26:46.697
+<v LOKESH S .>101 - 102 - 1 is zero. Okay,
+already like P4 is completely allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/179-2
+00:26:46.697 --> 00:26:50.998
+<v LOKESH S .>Do you have any doubt in need calculation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/180-0
+00:26:53.958 --> 00:26:58.764
+<v LOKESH S .>Very simple Max minus allocation.
+Do you have any queries in need</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/180-1
+00:26:58.764 --> 00:26:59.638
+<v LOKESH S .>calculation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/181-0
+00:27:04.678 --> 00:27:05.478
+<v LOKESH S .>Is that fine?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/182-0
+00:27:10.358 --> 00:27:13.958
+<v LOKESH S .>Maybe you already aware of it need
+calculations.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/183-0
+00:27:15.438 --> 00:27:16.118
+<v LOKESH S .>Any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/185-0
+00:27:30.118 --> 00:27:30.838
+<v LOKESH S .>Read out.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/186-0
+00:27:37.838 --> 00:27:49.257
+<v LOKESH S .>So we got just 321110 just
+332111050173300 you will see</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/186-1
+00:27:49.257 --> 00:27:56.598
+<v LOKESH S .>32111050173373300 so we got similar.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/187-0
+00:27:56.638 --> 00:28:01.199
+<v LOKESH S .>So first to purpose need.
+So what actually that we need to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/187-1
+00:28:01.199 --> 00:28:04.678
+<v LOKESH S .>calculate?
+So what actually that we need to?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/188-0
+00:28:09.878 --> 00:28:15.037
+<v LOKESH S .>So we need to calculate the need.
+So first step is need is equal to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/188-1
+00:28:15.037 --> 00:28:20.879
+<v LOKESH S .>maximize allocation. So this is done.
+The second part is is the system is in</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/188-2
+00:28:20.879 --> 00:28:24.217
+<v LOKESH S .>safe state.
+Is the system is in safe state?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/188-3
+00:28:24.217 --> 00:28:28.238
+<v LOKESH S .>So determine total amount of resource for
+each time.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/189-0
+00:28:28.398 --> 00:28:31.431
+<v LOKESH S .>Okay,
+how total amount of our research each day</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/189-1
+00:28:31.431 --> 00:28:35.158
+<v LOKESH S .>we need to identify. Okay,
+so first is need second one is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/190-0
+00:28:37.678 --> 00:28:41.577
+<v LOKESH S .>To check whether system is in safe state,
+3rd one is we need to determine the total</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/190-1
+00:28:41.577 --> 00:28:42.598
+<v LOKESH S .>amount of resource of.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/191-0
+00:28:46.918 --> 00:28:47.478
+<v LOKESH S .>Next.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/192-0
+00:28:49.398 --> 00:28:52.998
+<v LOKESH S .>So we calculated the available part.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/193-0
+00:28:59.078 --> 00:29:02.796
+<v LOKESH S .>So this is the given allocation,
+this is the need. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/193-1
+00:29:02.796 --> 00:29:07.325
+<v LOKESH S .>so where is this allocation?
+The allocation actually actually come</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/193-2
+00:29:07.325 --> 00:29:11.517
+<v LOKESH S .>from here. So this part crop,
+the allocation is this one. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/193-3
+00:29:11.517 --> 00:29:15.843
+<v LOKESH S .>so we calculated need. So need is here,
+allocation is this. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/193-4
+00:29:15.843 --> 00:29:17.398
+<v LOKESH S .>what is the first step?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/194-0
+00:29:17.718 --> 00:29:21.170
+<v LOKESH S .>OK,
+so our available is like 201 is our</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/194-1
+00:29:21.170 --> 00:29:25.570
+<v LOKESH S .>available.
+I will recall you like you can see here</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/194-2
+00:29:25.570 --> 00:29:29.798
+<v LOKESH S .>we have 201 on right hand side is
+available. OK.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/195-0
+00:29:31.278 --> 00:29:35.380
+<v LOKESH S .>So we'll start like solving to check
+whether the system is safe state,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/195-1
+00:29:35.380 --> 00:29:40.118
+<v LOKESH S .>like how we will allocate the resource in
+a safe state. So that is the next step.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/196-0
+00:29:45.318 --> 00:29:47.998
+<v LOKESH S .>So we have available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/197-0
+00:29:52.118 --> 00:29:56.998
+<v LOKESH S .>2 comma one comma zero for process A.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/198-0
+00:30:00.038 --> 00:30:03.158
+<v LOKESH S .>DNC, do you have any doubt so far?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/199-0
+00:30:10.918 --> 00:30:12.278
+<v LOKESH S .>Do you have any doubts so far?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/202-0
+00:30:36.598 --> 00:30:37.038
+<v LOKESH S .>Okay.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/203-0
+00:30:39.558 --> 00:30:40.358
+<v LOKESH S .>you have any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/205-0
+00:30:45.718 --> 00:30:52.198
+<v LOKESH S .>Okay, first is like we have a need. Okay,
+first is like need. So the need is...</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/206-0
+00:30:53.398 --> 00:31:05.182
+<v LOKESH S .>Need for process P0 So which which is
+this one? The need for P0 is 321. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/206-1
+00:31:05.182 --> 00:31:08.438
+<v LOKESH S .>now our available so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/207-0
+00:31:10.158 --> 00:31:22.838
+<v LOKESH S .>Available is 210 so process P0 has this
+is a BC that is the need available is 210.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/208-0
+00:31:24.518 --> 00:31:30.484
+<v LOKESH S .>So need is 3 but available is 2. Okay,
+so always need should be less than</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/208-1
+00:31:30.484 --> 00:31:34.838
+<v LOKESH S .>available.
+Always need should be less than available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/208-2
+00:31:34.838 --> 00:31:39.917
+<v LOKESH S .>So I am checking 3 is less than or equal
+to 2 condition fails.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/208-3
+00:31:39.917 --> 00:31:45.158
+<v LOKESH S .>So if one process fails,
+remaining also we cannot able to serve.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/209-0
+00:31:45.718 --> 00:31:53.238
+<v LOKESH S .>So now this is the state.
+So now P1 I cannot serve P1 PZ sorry I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/209-1
+00:31:53.238 --> 00:31:59.138
+<v LOKESH S .>cannot serve P0 now.
+So not able to allocate okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/209-2
+00:31:59.138 --> 00:32:05.038
+<v LOKESH S .>not able to allocate the resource because
+need is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/210-0
+00:32:05.718 --> 00:32:11.352
+<v LOKESH S .>Lesser than the available so it is not
+able to allocate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/210-1
+00:32:11.352 --> 00:32:19.656
+<v LOKESH S .>So now what we are going we are going for
+a P1 now we are going for a P1 resources.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/210-2
+00:32:19.656 --> 00:32:24.598
+<v LOKESH S .>So where is P1?
+P1 is here so P1 it required 110.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/211-0
+00:32:25.238 --> 00:32:30.838
+<v LOKESH S .>Where my available is 2110, yes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/212-0
+00:32:32.598 --> 00:32:36.218
+<v LOKESH S .>So to this need is need for P1 is less
+than available,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/212-1
+00:32:36.218 --> 00:32:39.180
+<v LOKESH S .>this is less than or equal to and less
+than.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/212-2
+00:32:39.180 --> 00:32:43.064
+<v LOKESH S .>So it is possible that I can allocate P1.
+So what happens?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/212-3
+00:32:43.064 --> 00:32:48.198
+<v LOKESH S .>It will check whether the need is less
+than available. Yes, this is the need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/213-0
+00:32:49.958 --> 00:32:52.038
+<v LOKESH S .>Need P1 is less than the available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/214-0
+00:32:53.798 --> 00:32:59.101
+<v LOKESH S .>So it is it returns to. If it is true,
+I need to grant to allocate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/214-1
+00:32:59.101 --> 00:33:03.078
+<v LOKESH S .>So once it is a granted,
+the formula is available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/215-0
+00:33:04.278 --> 00:33:11.700
+<v LOKESH S .>Plus allocation the available.
+This is allocation even in the question.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/215-1
+00:33:11.700 --> 00:33:18.297
+<v LOKESH S .>So this is allocation.
+So available is 210 plus the allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/215-2
+00:33:18.297 --> 00:33:23.038
+<v LOKESH S .>So my request or my availability becomes
+422.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/216-0
+00:33:23.638 --> 00:33:29.326
+<v LOKESH S .>Because what is available and we are
+allocated so once it is allocated it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/216-1
+00:33:29.326 --> 00:33:35.475
+<v LOKESH S .>complete its jobs OK completed resources
+then we will have the entire resources</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/216-2
+00:33:35.475 --> 00:33:41.163
+<v LOKESH S .>that I can convert into available.
+So what happens the available is 20210</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/216-3
+00:33:41.163 --> 00:33:43.238
+<v LOKESH S .>and the allocation is like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/217-0
+00:33:43.278 --> 00:33:51.238
+<v LOKESH S .>212 so I'm having new available is 421 so
+P1 is allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/218-0
+00:33:52.678 --> 00:33:56.560
+<v LOKESH S .>In this,
+so the first order is T1 is it will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/218-1
+00:33:56.560 --> 00:34:00.118
+<v LOKESH S .>allocated.
+Do you have any doubt as of now?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/219-0
+00:34:07.238 --> 00:34:08.438
+<v LOKESH S .>Do you have any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/222-0
+00:34:15.878 --> 00:34:16.838
+<v LOKESH S .>Yeah, I need out.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/226-0
+00:34:35.478 --> 00:34:38.498
+<v LOKESH S .>Next,
+we have new available that is 422 is the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/226-1
+00:34:38.498 --> 00:34:39.398
+<v LOKESH S .>new available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/227-0
+00:34:45.318 --> 00:34:52.210
+<v LOKESH S .>Now we already served P1 we couldn't able
+to serve but P0 we couldn't able to serve</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/227-1
+00:34:52.210 --> 00:34:54.918
+<v LOKESH S .>but P1 we served. Now we have P2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/228-0
+00:34:56.598 --> 00:35:03.497
+<v LOKESH S .>So P2 need is 501, P2 need is 501,
+so actual available at this stages like</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/228-1
+00:35:03.497 --> 00:35:07.820
+<v LOKESH S .>422.
+So we are checking a need is less than or</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/228-2
+00:35:07.820 --> 00:35:13.890
+<v LOKESH S .>equal to less than available, no.
+So need is less than available,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/228-3
+00:35:13.890 --> 00:35:15.638
+<v LOKESH S .>condition is false.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/229-0
+00:35:15.958 --> 00:35:21.431
+<v LOKESH S .>So then what happens P2 also I cannot
+able to serve. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/229-1
+00:35:21.431 --> 00:35:28.758
+<v LOKESH S .>I will not do anything then I will go for
+P3 so P3 I will check the need is 7.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/230-0
+00:35:30.198 --> 00:35:36.198
+<v LOKESH S .>733 available is like 422.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/231-0
+00:35:37.638 --> 00:35:41.594
+<v LOKESH S .>Here also it is not possible,
+here also not possible,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/231-1
+00:35:41.594 --> 00:35:46.283
+<v LOKESH S .>here also not possible.
+So here also I am checking need is less</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/231-2
+00:35:46.283 --> 00:35:49.873
+<v LOKESH S .>than available, false.
+So I have served only P1,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/231-3
+00:35:49.873 --> 00:35:55.367
+<v LOKESH S .>P2 is not able to serve able to serve P3
+also I couldn't able to serve it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/231-4
+00:35:55.367 --> 00:35:57.638
+<v LOKESH S .>Then I go for P4 so P4 has 000.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/232-0
+00:35:57.758 --> 00:36:04.072
+<v LOKESH S .>Is that requirement? Okay,
+so now what I have available available is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/232-1
+00:36:04.072 --> 00:36:04.438
+<v LOKESH S .>444.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/233-0
+00:36:06.838 --> 00:36:07.798
+<v LOKESH S .>So it is true.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/234-0
+00:36:13.598 --> 00:36:14.518
+<v LOKESH S .>It becomes true.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/235-0
+00:36:16.278 --> 00:36:17.638
+<v LOKESH S .>So I can do.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/236-0
+00:36:20.078 --> 00:36:26.973
+<v LOKESH S .>Available is 422 so zero is less than 40
+is less than 20 is less than 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/236-1
+00:36:26.973 --> 00:36:31.980
+<v LOKESH S .>So I what I do I will add available plus
+allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/236-2
+00:36:31.980 --> 00:36:39.158
+<v LOKESH S .>I will add available plus allocation so
+available is 222 so allocation for.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/237-0
+00:36:40.638 --> 00:36:41.478
+<v LOKESH S .>B for us.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/238-0
+00:36:44.758 --> 00:36:50.773
+<v LOKESH S .>What is the allocation for P4112?
+Allocation for P4 is 112.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/238-1
+00:36:50.773 --> 00:36:52.678
+<v LOKESH S .>So what we will do?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/240-0
+00:36:54.278 --> 00:37:00.998
+<v LOKESH S .>Will add 112,
+so what will happen new available?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/241-0
+00:37:06.718 --> 00:37:10.678
+<v LOKESH S .>534, then URL becomes 534.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/242-0
+00:37:12.078 --> 00:37:15.238
+<v LOKESH S .>We'll see. So new available becomes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/243-0
+00:37:16.758 --> 00:37:22.358
+<v LOKESH S .>53, and 4, OK, now so only we completed.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/244-0
+00:37:23.678 --> 00:37:32.389
+<v LOKESH S .>P1 is done,
+P4 is done still we have P2 still we have</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/244-1
+00:37:32.389 --> 00:37:38.358
+<v LOKESH S .>P3 so see we have P0 also so not yet.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/247-0
+00:37:41.798 --> 00:37:48.118
+<v LOKESH S .>Allocated, just not yet allocated. Okay,
+P only P1 and P4 is completed.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/248-0
+00:37:50.278 --> 00:37:54.321
+<v LOKESH S .>Only P1 and P4 is completed,
+P0 not yet allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/248-1
+00:37:54.321 --> 00:37:58.998
+<v LOKESH S .>Now we'll start from the beginning, okay,
+for allocations.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/255-0
+00:38:29.478 --> 00:38:30.998
+<v LOKESH S .>So what we served so far?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/256-0
+00:38:32.438 --> 00:38:36.198
+<v LOKESH S .>So far we have E4 granted.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/257-0
+00:38:37.798 --> 00:38:43.878
+<v LOKESH S .>P2 is false, P2 is false, P3 is false,
+P0 is also false.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/258-0
+00:38:45.318 --> 00:38:45.598
+<v LOKESH S .>Okay.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/259-0
+00:38:52.998 --> 00:38:54.198
+<v LOKESH S .>Any doubt as of now?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/260-0
+00:38:57.478 --> 00:39:00.198
+<v LOKESH S .>You can respond or you can mention the
+chat box.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/261-0
+00:39:02.198 --> 00:39:05.854
+<v LOKESH S .>Sorry,
+how I will know whether you understood or</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/261-1
+00:39:05.854 --> 00:39:08.838
+<v LOKESH S .>whether I need to repeat? Is that clear?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/267-0
+00:39:35.918 --> 00:39:38.381
+<v LOKESH S .>Sir,
+what are the process which is not served</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/267-1
+00:39:38.381 --> 00:39:39.238
+<v LOKESH S .>we are treating?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/268-0
+00:39:41.958 --> 00:39:50.518
+<v LOKESH S .>To make the system in a safe state,
+so we'll take P2 so P2 requirement is 501.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/270-0
+00:39:58.758 --> 00:40:02.741
+<v LOKESH S .>P2 requirement is 501 actual available so
+it is true.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/270-1
+00:40:02.741 --> 00:40:08.716
+<v LOKESH S .>So once it is true so what will you do
+will available plus I will add allocation</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/270-2
+00:40:08.716 --> 00:40:13.879
+<v LOKESH S .>so I will have a new allocation so then
+P2 is served then we have P3,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/270-3
+00:40:13.879 --> 00:40:19.558
+<v LOKESH S .>P3 have 733 will check here so that is
+also possible I can able to serve it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/271-0
+00:40:19.798 --> 00:40:25.895
+<v LOKESH S .>So once you once you have 357,
+so then you will be adding the it's</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/271-1
+00:40:25.895 --> 00:40:30.718
+<v LOKESH S .>available.
+So you will be add with available. Sorry.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/272-0
+00:40:31.758 --> 00:40:32.078
+<v LOKESH S .>Sorry.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/273-0
+00:40:36.878 --> 00:40:41.438
+<v LOKESH S .>You'll add with the allocation 35 plus
+its allocations.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/275-0
+00:40:43.118 --> 00:40:48.426
+<v LOKESH S .>So you have allocation here.
+So you'll check what is the allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/275-1
+00:40:48.426 --> 00:40:53.118
+<v LOKESH S .>So then you will be adding so 935 + 020
+it becomes 9 double.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/277-0
+00:40:56.398 --> 00:41:00.665
+<v LOKESH S .>So it becomes 935020.
+Now I have new available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/277-1
+00:41:00.665 --> 00:41:07.509
+<v LOKESH S .>I will check the need is 3 to one. Yes,
+I can able to serve so it becomes 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/277-2
+00:41:07.509 --> 00:41:12.754
+<v LOKESH S .>So this is the order of the system is in
+safe state. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/277-3
+00:41:12.754 --> 00:41:17.198
+<v LOKESH S .>this is the order P1 we executed,
+P4 we executed.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/278-0
+00:41:17.318 --> 00:41:19.358
+<v LOKESH S .>P2, P3.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/279-0
+00:41:21.918 --> 00:41:24.238
+<v LOKESH S .>And P0, so this is the safe sequence.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/280-0
+00:41:29.878 --> 00:41:33.583
+<v LOKESH S .>Sir,
+my total available is 955 and need is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/280-1
+00:41:33.583 --> 00:41:40.563
+<v LOKESH S .>this it is possible so I allocate so I
+need to make available plus allocation so</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/280-2
+00:41:40.563 --> 00:41:46.939
+<v LOKESH S .>the available the total number of
+resources and total number of available</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/280-3
+00:41:46.939 --> 00:41:49.438
+<v LOKESH S .>as a result I will be having.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/281-0
+00:41:49.558 --> 00:41:52.718
+<v LOKESH S .>10,
+67 is the available options at the end.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/282-0
+00:42:03.038 --> 00:42:03.998
+<v LOKESH S .>Do you have any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/283-0
+00:42:15.918 --> 00:42:16.638
+<v LOKESH S .>Any doubt.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/290-0
+00:42:51.718 --> 00:42:54.778
+<v LOKESH S .>Do respond. If you have any doubt,
+we will take another problem quickly,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/290-1
+00:42:54.778 --> 00:42:56.958
+<v LOKESH S .>we will solve and we will go for painting
+concepts.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/297-0
+00:43:33.438 --> 00:43:34.398
+<v TARUN KUMAR ARCOT .>It's clear, sir.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/298-0
+00:43:34.878 --> 00:43:36.518
+<v LOKESH S .>Okay, thank you. Thank you.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/300-0
+00:43:42.558 --> 00:43:46.782
+<v LOKESH S .>OK,
+so now we'll we'll take another problem</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/300-1
+00:43:46.782 --> 00:43:52.638
+<v LOKESH S .>that you people have to say result for
+each and every cases.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/304-0
+00:44:05.038 --> 00:44:07.678
+<v LOKESH S .>So first, what we need to do,
+we just read the question.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/305-0
+00:44:13.558 --> 00:44:20.238
+<v LOKESH S .>So we have a process P0 to P4 and
+allocation ABC and maxis max we have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/309-0
+00:44:36.318 --> 00:44:37.838
+<v LOKESH S .>What is the first step we need to do?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/310-0
+00:44:42.478 --> 00:44:44.398
+<v LOKESH S .>From the question like we have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/312-0
+00:44:53.278 --> 00:44:55.118
+<v LOKESH S .>So we have allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/313-0
+00:44:56.558 --> 00:44:57.678
+<v LOKESH S .>We have Max.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/314-0
+00:44:59.478 --> 00:45:03.359
+<v LOKESH S .>We have maths. Okay,
+so then we have available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/314-1
+00:45:03.359 --> 00:45:09.908
+<v LOKESH S .>So first is we need to compute the need.
+Okay, so we will be computing the need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/314-2
+00:45:09.908 --> 00:45:15.972
+<v LOKESH S .>So this is a you have you have here.
+So how to calculate the need by hand.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/314-3
+00:45:15.972 --> 00:45:18.478
+<v LOKESH S .>So we have allocation here and.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/315-0
+00:45:18.638 --> 00:45:21.998
+<v LOKESH S .>We have Max here, right?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/316-0
+00:45:23.758 --> 00:45:26.398
+<v LOKESH S .>So we'll start with the need calculation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/317-0
+00:45:27.838 --> 00:45:35.438
+<v LOKESH S .>So what is the need formula?
+Need is equal to max minus allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/318-0
+00:45:39.598 --> 00:45:41.198
+<v LOKESH S .>So need matrix.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/319-0
+00:45:44.398 --> 00:45:51.736
+<v LOKESH S .>So need matrix.
+So we have a BC then we have a P0, P1, P2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/319-1
+00:45:51.736 --> 00:45:57.831
+<v LOKESH S .>P3, P4. Okay,
+tell me what is the need Max minus</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/319-2
+00:45:57.831 --> 00:46:00.318
+<v LOKESH S .>allocation for this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/320-0
+00:46:06.078 --> 00:46:07.518
+<v LOKESH S .>Max minus allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/321-0
+00:46:09.758 --> 00:46:17.516
+<v LOKESH S .>Max, this is the Max minus allocation.
+This is the Max minus allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/321-1
+00:46:17.516 --> 00:46:24.849
+<v LOKESH S .>This is for individual allocation.
+It is not like 021, not like 332,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/321-2
+00:46:24.849 --> 00:46:27.718
+<v LOKESH S .>not like this is Max minus.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/322-0
+00:46:27.838 --> 00:46:34.675
+<v LOKESH S .>Location.
+So first is like 2 - 0 it is 3 then 3 - 2</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/322-1
+00:46:34.675 --> 00:46:41.118
+<v LOKESH S .>it is 12 - 1 is one for next process 4 -
+2 is 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/323-0
+00:46:43.118 --> 00:46:54.234
+<v LOKESH S .>2 - 1 is one, 1 - 0 is zero,
+so 1 - 02 - 114 - 2 is 2. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/323-1
+00:46:54.234 --> 00:47:01.958
+<v LOKESH S .>next is for process P2 2 - 1 is 13 minus.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/324-0
+00:47:02.478 --> 00:47:10.944
+<v LOKESH S .>One is 2, 4, 3 is one.
+Then for process P3, 3, 2 is 12, 0 is 2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/324-1
+00:47:10.944 --> 00:47:19.278
+<v LOKESH S .>2, 1 is one. And then for P4 like 2,
+1 is 12, 1 is 12, 0 is 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/325-0
+00:47:21.278 --> 00:47:28.195
+<v LOKESH S .>2 - 1 is 12 - 1 is 12 - 0 Okay,
+so this is the need matrix.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/325-1
+00:47:28.195 --> 00:47:35.918
+<v LOKESH S .>So 33311210121101112 so we will check
+whether the need is correct.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/326-0
+00:47:41.678 --> 00:47:46.638
+<v LOKESH S .>So remember the number 2113210 so you can
+see here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/327-0
+00:47:55.718 --> 00:48:05.217
+<v LOKESH S .>So problem is 1 0 actually it is zero.
+Okay, so 1 0 is one, sorry,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/327-1
+00:48:05.217 --> 00:48:08.478
+<v LOKESH S .>1 0 is 1i made mistake.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/331-0
+00:48:21.118 --> 00:48:27.358
+<v LOKESH S .>So 311, so 21121101 and 112, so 121.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/332-0
+00:48:31.038 --> 00:48:35.080
+<v LOKESH S .>One to one and one number.
+So this is our need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/332-1
+00:48:35.080 --> 00:48:37.438
+<v LOKESH S .>So this is our need we have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/333-0
+00:48:39.278 --> 00:48:45.310
+<v LOKESH S .>This is the meal calculation.
+So check 121, compare 2 - 015,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/333-1
+00:48:45.310 --> 00:48:48.078
+<v LOKESH S .>again admit it in this case.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/334-0
+00:48:53.038 --> 00:48:53.758
+<v LOKESH S .>That is true.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/335-0
+00:48:57.438 --> 00:49:02.477
+<v LOKESH S .>So now we have need okay, we have done.
+So if I want to now itself,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/335-1
+00:49:02.477 --> 00:49:06.775
+<v LOKESH S .>if I want to measure okay,
+if I want to measure the total</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/335-2
+00:49:06.775 --> 00:49:10.703
+<v LOKESH S .>allocations,
+I can do allocation plus available so I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/335-3
+00:49:10.703 --> 00:49:16.038
+<v LOKESH S .>can have allocation plus available.
+So what is allocation here is like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/336-0
+00:49:16.158 --> 00:49:21.331
+<v LOKESH S .>I can add this,
+I will get the total requirement.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/336-1
+00:49:21.331 --> 00:49:29.091
+<v LOKESH S .>So for example, if I add this 3678,
+I will have 8 here like here like 467,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/336-2
+00:49:29.091 --> 00:49:31.678
+<v LOKESH S .>I will be having 7 comma.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/337-0
+00:49:35.438 --> 00:49:36.398
+<v LOKESH S .>I'll have 72.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/338-0
+00:49:39.678 --> 00:49:45.358
+<v LOKESH S .>Then I will add this 123456634.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/339-0
+00:49:48.798 --> 00:49:51.678
+<v LOKESH S .>456 right showing 7.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/340-0
+00:50:00.158 --> 00:50:03.888
+<v LOKESH S .>3345636 so it does not provide an exact
+solution.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/340-1
+00:50:03.888 --> 00:50:09.857
+<v LOKESH S .>So what we are going to do is like we are
+going to check with the allocation so</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/340-2
+00:50:09.857 --> 00:50:13.438
+<v LOKESH S .>allocation plus available so this is
+available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/341-0
+00:50:15.518 --> 00:50:20.478
+<v LOKESH S .>Ignore this available plus allocation.
+So what is allocation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/342-0
+00:50:21.758 --> 00:50:35.068
+<v LOKESH S .>3 here we have 6 and 2345 we have 5 here
+then 1455 here so 655 plus the available</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/342-1
+00:50:35.068 --> 00:50:41.398
+<v LOKESH S .>so 2 comma 2 comma the total we have 8.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/343-0
+00:50:42.358 --> 00:50:49.125
+<v LOKESH S .>5 plus to 75 plus by 7.
+So this is the actual allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/343-1
+00:50:49.125 --> 00:50:53.558
+<v LOKESH S .>This is actually the total allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/344-0
+00:50:57.318 --> 00:51:00.741
+<v LOKESH S .>So adding this allocation plus the
+available, okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/344-1
+00:51:00.741 --> 00:51:03.703
+<v LOKESH S .>so this is the part that we are
+calculating.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/344-2
+00:51:03.703 --> 00:51:07.652
+<v LOKESH S .>So we identify what is the total
+allocation plus available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/344-3
+00:51:07.652 --> 00:51:12.720
+<v LOKESH S .>So we will we at the end process,
+we will be having 877 is the availability.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/344-4
+00:51:12.720 --> 00:51:16.998
+<v LOKESH S .>Okay, so we will ignore that. Now,
+whether we can able to serve.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/345-0
+00:51:17.118 --> 00:51:21.878
+<v LOKESH S .>For the process P1,
+so first we'll start with the first need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/347-0
+00:51:23.278 --> 00:51:26.518
+<v LOKESH S .>Need for P1 The need for P1 is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/348-0
+00:51:28.598 --> 00:51:37.975
+<v LOKESH S .>Need for sorry need for P0 start with P0
+sorry so need for P0 is 3 comma one comma</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/348-1
+00:51:37.975 --> 00:51:43.059
+<v LOKESH S .>one.
+So this is P0 need is 3 comma one comma</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/348-2
+00:51:43.059 --> 00:51:45.318
+<v LOKESH S .>one so available is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/349-0
+00:51:48.278 --> 00:51:49.158
+<v LOKESH S .>Available is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/350-0
+00:51:51.398 --> 00:51:55.718
+<v LOKESH S .>222, so this is available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/351-0
+00:51:57.078 --> 00:52:01.421
+<v LOKESH S .>Now I need to check whether I can able to
+grant it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/351-1
+00:52:01.421 --> 00:52:07.433
+<v LOKESH S .>So the need should be lesser than this
+need should be lesser than this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/351-2
+00:52:07.433 --> 00:52:11.692
+<v LOKESH S .>So I'm checking need is less than the
+request. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/351-3
+00:52:11.692 --> 00:52:16.118
+<v LOKESH S .>whatever thing that you are going to
+check need and.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/352-0
+00:52:16.358 --> 00:52:18.758
+<v LOKESH S .>I am checking whether the available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/353-0
+00:52:20.158 --> 00:52:23.508
+<v LOKESH S .>So 3 is less than 2. No,
+I cannot serve it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/353-1
+00:52:23.508 --> 00:52:29.371
+<v LOKESH S .>So P0 I cannot serve it or I cannot serve
+the resources. So second step one,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/353-2
+00:52:29.371 --> 00:52:34.929
+<v LOKESH S .>so P0 not possible to serve because 3 is
+less than 3 is not less than 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/353-3
+00:52:34.929 --> 00:52:39.878
+<v LOKESH S .>So one is less than 2 and one is less
+than 2 but I cannot serve.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/354-0
+00:52:39.958 --> 00:52:45.937
+<v LOKESH S .>This so what I am going for,
+I am going for a second step.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/354-1
+00:52:45.937 --> 00:52:53.233
+<v LOKESH S .>I am going for a second step.
+So P1 so P1 need is 211 so P1 need is 211</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/354-2
+00:52:53.233 --> 00:52:53.638
+<v LOKESH S .>yes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/355-0
+00:52:55.158 --> 00:53:02.179
+<v LOKESH S .>So I will check the available available
+is already we have 2 comma, 2 comma,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/355-1
+00:53:02.179 --> 00:53:07.558
+<v LOKESH S .>then I will check need is less than or
+equal to available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/356-0
+00:53:09.398 --> 00:53:14.816
+<v LOKESH S .>2 is less than or equal to available yes,
+one is less than or equal to available</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/356-1
+00:53:14.816 --> 00:53:17.960
+<v LOKESH S .>yes,
+and one is less one is less than or equal</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/356-2
+00:53:17.960 --> 00:53:21.438
+<v LOKESH S .>to available.
+So I can able to serve P0 it is true.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/357-0
+00:53:24.918 --> 00:53:28.518
+<v LOKESH S .>So what I'll do, I will add allocation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/358-0
+00:53:30.278 --> 00:53:31.958
+<v LOKESH S .>Plus available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/359-0
+00:53:35.878 --> 00:53:37.398
+<v LOKESH S .>This is new available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/360-0
+00:53:42.678 --> 00:53:46.598
+<v LOKESH S .>So we have allocation is for P1 is 210.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/361-0
+00:53:48.078 --> 00:53:58.824
+<v LOKESH S .>For 2 comma one comma zero plus already
+available is 2 comma 2 comma 2 so it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/361-1
+00:53:58.824 --> 00:54:07.198
+<v LOKESH S .>becomes 4 comma 3 comma 2 so this is new
+available 4321 OK.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/362-0
+00:54:07.478 --> 00:54:12.918
+<v LOKESH S .>So now pre zero is served.
+So next we will take sorry P1 is served.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/363-0
+00:54:16.678 --> 00:54:26.973
+<v LOKESH S .>P1 is 7 next I will check with P2 so P2
+need is 123 sorry 121 need is one to one</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/363-1
+00:54:26.973 --> 00:54:30.278
+<v LOKESH S .>so one to one is the need.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/364-0
+00:54:32.078 --> 00:54:33.638
+<v LOKESH S .>And available is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/365-0
+00:54:35.478 --> 00:54:42.462
+<v LOKESH S .>So 432 now available is lesser than the
+need is lesser than the available so I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/365-1
+00:54:42.462 --> 00:54:48.207
+<v LOKESH S .>can allocate becomes true.
+So it means the P2 will be allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/365-2
+00:54:48.207 --> 00:54:51.478
+<v LOKESH S .>So once you allocated we need to add.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/366-0
+00:54:53.638 --> 00:54:54.838
+<v LOKESH S .>The available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/368-0
+00:54:57.678 --> 00:55:05.321
+<v LOKESH S .>Plus allocation, what is P2's allocation?
+P2's allocation is 113.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/368-1
+00:55:05.321 --> 00:55:11.111
+<v LOKESH S .>So what we will do, we will add 113.
+As a result,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/368-2
+00:55:11.111 --> 00:55:16.438
+<v LOKESH S .>I will have 5I will have 4 and I will
+have 5.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/369-0
+00:55:16.718 --> 00:55:20.998
+<v LOKESH S .>So 545 is my new event. Okay,
+I will see that.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/370-0
+00:55:25.838 --> 00:55:27.558
+<v LOKESH S .>You can see on the right hand side.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/371-0
+00:55:28.998 --> 00:55:32.358
+<v LOKESH S .>At the bottom,
+we done with the 3rd 3 steps.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/372-0
+00:55:34.038 --> 00:55:35.638
+<v LOKESH S .>We have done with the 3 steps.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/373-0
+00:55:38.278 --> 00:55:41.598
+<v LOKESH S .>So we have new available, is this 545?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/374-0
+00:55:44.198 --> 00:55:48.278
+<v LOKESH S .>So for whatever the process we completed,
+we completed.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/375-0
+00:55:52.198 --> 00:55:53.478
+<v LOKESH S .>We completed.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/378-0
+00:56:04.118 --> 00:56:05.398
+<v LOKESH S .>So P1 and P2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/393-0
+00:57:19.678 --> 00:57:26.871
+<v LOKESH S .>So so far we have served P1 and P2 we
+served totally P1 and P2 is over.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/393-1
+00:57:26.871 --> 00:57:34.263
+<v LOKESH S .>Next like we will take P3 so new
+available is 545 so P3 is requirement is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/393-2
+00:57:34.263 --> 00:57:39.558
+<v LOKESH S .>one to one and available current
+availability is 54.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/394-0
+00:57:39.718 --> 00:57:47.748
+<v LOKESH S .>5 so need is need is less than the
+available so I can serve so now P3 is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/394-1
+00:57:47.748 --> 00:57:55.558
+<v LOKESH S .>also served so I will add the allocation
+so the allocation is like 20.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/395-0
+00:57:56.758 --> 00:58:03.051
+<v LOKESH S .>What is allocation for?
+What is allocation for 201, right?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/395-1
+00:58:03.051 --> 00:58:10.945
+<v LOKESH S .>So I need to allocate the new allocations
+201, so we will be adding this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/395-2
+00:58:10.945 --> 00:58:16.278
+<v LOKESH S .>So we will add this.
+So 746 is the new available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/396-0
+00:58:18.918 --> 00:58:25.057
+<v LOKESH S .>So P3 is also served.
+Next I am going to take P4 P4 need is 112</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/396-1
+00:58:25.057 --> 00:58:31.484
+<v LOKESH S .>and new available is 4746.
+So it is possible to allocate P4 so now</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/396-2
+00:58:31.484 --> 00:58:38.198
+<v LOKESH S .>P4 is also it will be allocated.
+Okay so the allocate so next select.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/397-0
+00:58:38.238 --> 00:58:48.440
+<v LOKESH S .>We I need to add along with allocation so
+I have 1i have one and I have 0110 so I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/397-1
+00:58:48.440 --> 00:58:54.038
+<v LOKESH S .>will add 75 or 856 so this is new
+available.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/398-0
+00:58:57.478 --> 00:59:03.558
+<v LOKESH S .>So P4 is also served. Now I have only P0,
+so P0 requirement is 311.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/399-0
+00:59:05.558 --> 00:59:18.897
+<v LOKESH S .>So now I have available is 856 okay,
+so it is need is less than available,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/399-1
+00:59:18.897 --> 00:59:25.478
+<v LOKESH S .>so I will upload so 856 and its 0021.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/400-0
+00:59:26.198 --> 00:59:32.918
+<v LOKESH S .>So I will have 7, I will have 7,
+and I will have 8. So P0 is allocated.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/401-0
+00:59:34.598 --> 00:59:38.598
+<v LOKESH S .>So save state. Okay,
+what is the save status?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/403-0
+00:59:46.918 --> 00:59:47.238
+<v LOKESH S .>P1.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/404-0
+00:59:49.078 --> 00:59:56.674
+<v LOKESH S .>P2, P3, P4 and P0 it is a safe state. P1,
+P2, P3,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/404-1
+00:59:56.674 --> 01:00:02.598
+<v LOKESH S .>P4 and P0 is a safe state of execution.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/405-0
+01:00:04.678 --> 01:00:06.438
+<v LOKESH S .>Any doubt we have so far?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/408-0
+01:00:24.678 --> 01:00:29.198
+<v LOKESH S .>Okay, if there is any new request comes,
+okay, I have any, I have a new request.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/409-0
+01:00:31.518 --> 01:00:33.518
+<v LOKESH S .>I have a new request called P2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/410-0
+01:00:35.078 --> 01:00:41.088
+<v LOKESH S .>So I need to check the new request.
+So request is this and the existing need</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/410-1
+01:00:41.088 --> 01:00:46.006
+<v LOKESH S .>for P2 is one to one.
+I need to check whether it is less than.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/410-2
+01:00:46.006 --> 01:00:49.987
+<v LOKESH S .>If it is yes,
+then I will check was will check was</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/410-3
+01:00:49.987 --> 01:00:54.358
+<v LOKESH S .>check the request and available. If so,
+then I need to.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/411-0
+01:00:54.438 --> 01:01:02.758
+<v LOKESH S .>Do this available 101 is equal to 121
+then our allocation is 214.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/413-0
+01:01:05.638 --> 01:01:13.721
+<v LOKESH S .>So then the original requirement like
+from this original requirement is I need</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/413-1
+01:01:13.721 --> 01:01:21.702
+<v LOKESH S .>to subtract need minus request minus the
+need. So what I will have one comma,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/413-2
+01:01:21.702 --> 01:01:25.078
+<v LOKESH S .>one comma, 1, comma, 2 comma one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-0
+01:01:25.318 --> 01:01:28.529
+<v LOKESH S .>So one comma,
+1 - 102 - 02 and one minus of zero.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-1
+01:01:28.529 --> 01:01:31.996
+<v LOKESH S .>So that is the result of my need. OK,
+so once I need,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-2
+01:01:31.996 --> 01:01:36.683
+<v LOKESH S .>once I have identify the need,
+I need to process from the beginning. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-3
+01:01:36.683 --> 01:01:39.573
+<v LOKESH S .>I will check the process from the
+beginning,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-4
+01:01:39.573 --> 01:01:44.453
+<v LOKESH S .>whether the system is in safe state.
+I will check whether system is in safe</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/414-5
+01:01:44.453 --> 01:01:44.838
+<v LOKESH S .>state.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/415-0
+01:01:45.398 --> 01:01:49.424
+<v LOKESH S .>Same whatever thing we perform same way
+we need to perform the results.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/415-1
+01:01:49.424 --> 01:01:53.841
+<v LOKESH S .>Then we need to check whether there is a
+safe state in which order if you have</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/415-2
+01:01:53.841 --> 01:01:55.798
+<v LOKESH S .>process it will be in a safe state.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/417-0
+01:02:08.158 --> 01:02:09.158
+<v LOKESH S .>you have any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/420-0
+01:02:19.398 --> 01:02:23.430
+<v LOKESH S .>So, this is all about deadlock avoidance.
+Next,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/420-1
+01:02:23.430 --> 01:02:30.234
+<v LOKESH S .>we are moving for a deadlock reduction
+and recovery. So, for deadlock deduction,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/420-2
+01:02:30.234 --> 01:02:36.198
+<v LOKESH S .>so primarily deadlock occurred,
+so that only we need to detect it. So,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/420-3
+01:02:36.198 --> 01:02:37.878
+<v LOKESH S .>how you will handle?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/421-0
+01:02:38.038 --> 01:02:44.456
+<v LOKESH S .>The deadlock reductions like when we do
+deadlock reduction like we need to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/421-1
+01:02:44.456 --> 01:02:50.873
+<v LOKESH S .>identify how many instance of each
+resource type killed by the deadlock do</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/421-2
+01:02:50.873 --> 01:02:57.205
+<v LOKESH S .>it detects any cycle in the graph.
+You can do it detects any cycle in the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/421-3
+01:02:57.205 --> 01:02:57.718
+<v LOKESH S .>graph.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/422-0
+01:03:01.638 --> 01:03:08.742
+<v LOKESH S .>Sir, if there is a cycle in the graph,
+like we need to detect the cycle and in a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/422-1
+01:03:08.742 --> 01:03:13.566
+<v LOKESH S .>wait for a graph,
+so that we will be removing each and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/422-2
+01:03:13.566 --> 01:03:20.758
+<v LOKESH S .>every para process or other the request
+from the resource. So we have process P1.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/423-0
+01:03:20.958 --> 01:03:24.678
+<v LOKESH S .>It is requested or it is a resource.
+It is requested.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/424-0
+01:03:26.278 --> 01:03:31.238
+<v LOKESH S .>So I have another one that goes R2 it is
+held by the process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/425-0
+01:03:32.918 --> 01:03:33.478
+<v LOKESH S .>P2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/426-0
+01:03:34.918 --> 01:03:41.238
+<v LOKESH S .>Is held by the process people and this
+resource is already used by the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/427-0
+01:03:42.918 --> 01:03:47.128
+<v LOKESH S .>P3 okay,
+now P3 is requesting for this resource.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/427-1
+01:03:47.128 --> 01:03:49.878
+<v LOKESH S .>P3 is request for this resource.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/428-0
+01:03:52.598 --> 01:03:53.798
+<v LOKESH S .>So now what happens?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/429-0
+01:03:55.958 --> 01:04:02.879
+<v LOKESH S .>This is R1,
+so P3 is waiting for the resource R2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/429-1
+01:04:02.879 --> 01:04:04.678
+<v LOKESH S .>R2 and P2 is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/430-0
+01:04:06.198 --> 01:04:11.966
+<v LOKESH S .>Maybe wait for the another resource or it
+may wait for R1 or it may be ideal. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/430-1
+01:04:11.966 --> 01:04:16.116
+<v LOKESH S .>it is using this resource P3 will say
+once R2 is released,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/430-2
+01:04:16.116 --> 01:04:20.336
+<v LOKESH S .>I will release R1 so that P1 can use the
+resource this one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/430-3
+01:04:20.336 --> 01:04:24.838
+<v LOKESH S .>So now if there is a cycle,
+there is a P1 is P2 is waiting for.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/431-0
+01:04:25.318 --> 01:04:31.722
+<v LOKESH S .>R1 P1 is waiting for R so P2 says that
+once P3 release I will resource R1 P2</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/431-1
+01:04:31.722 --> 01:04:37.461
+<v LOKESH S .>says that once I get R1 I will release R2
+so it is a deadlock. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/431-2
+01:04:37.461 --> 01:04:42.618
+<v LOKESH S .>so I need to identify the deadlock,
+whether it forms a cycle,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/431-3
+01:04:42.618 --> 01:04:44.198
+<v LOKESH S .>whether it forms a.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/432-0
+01:04:46.438 --> 01:04:48.518
+<v LOKESH S .>So if it is a DAG.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/433-0
+01:04:50.118 --> 01:04:52.198
+<v LOKESH S .>If it is a direct cycle through.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/434-0
+01:04:53.598 --> 01:04:59.002
+<v LOKESH S .>Topological ordering or topological sort,
+I can remove one one request and I will</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/434-1
+01:04:59.002 --> 01:05:03.022
+<v LOKESH S .>make it as safe state.
+But if there is a multiple instant of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/434-2
+01:05:03.022 --> 01:05:07.767
+<v LOKESH S .>each resource type has an issue,
+so then I need to implement the safety</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/434-3
+01:05:07.767 --> 01:05:12.776
+<v LOKESH S .>algorithm to predict where the cycle
+happens. So once I identify the cycle,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/434-4
+01:05:12.776 --> 01:05:15.478
+<v LOKESH S .>I need to remove the elements one by one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/435-0
+01:05:15.718 --> 01:05:21.590
+<v LOKESH S .>So this is the way I need to detect the
+deadlock and I need to request so to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/435-1
+01:05:21.590 --> 01:05:26.775
+<v LOKESH S .>resource allocation graph I can allocate,
+I identify with the part.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/435-2
+01:05:26.775 --> 01:05:33.181
+<v LOKESH S .>So I will create a deadlock graph or like
+deadlock resource allocation graph I will</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/435-3
+01:05:33.181 --> 01:05:33.638
+<v LOKESH S .>check.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/436-0
+01:05:34.998 --> 01:05:38.762
+<v LOKESH S .>The cycle first,
+so that is called wait for a graph.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/436-1
+01:05:38.762 --> 01:05:43.520
+<v LOKESH S .>Once I detected the cycle,
+it is it is where the deadlock has been</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/436-2
+01:05:43.520 --> 01:05:47.142
+<v LOKESH S .>occurred.
+So I need to maintain each and every the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/436-3
+01:05:47.142 --> 01:05:50.408
+<v LOKESH S .>process,
+whichever is requested periodically,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/436-4
+01:05:50.408 --> 01:05:54.598
+<v LOKESH S .>I need to check.
+I need to implement the wait for a graph.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/437-0
+01:05:54.838 --> 01:05:58.574
+<v LOKESH S .>Deduct the cycle.
+So the deduction of a cycle,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/437-1
+01:05:58.574 --> 01:06:03.184
+<v LOKESH S .>it takes B2 of N square operations to
+identify the error.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/437-2
+01:06:03.184 --> 01:06:09.941
+<v LOKESH S .>So then only I can able to resolve it. OK,
+so resource allocation of graph generally</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/437-3
+01:06:09.941 --> 01:06:13.438
+<v LOKESH S .>works when the resource it becomes
+request.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/438-0
+01:06:13.558 --> 01:06:17.651
+<v LOKESH S .>Becomes cycle. OK,
+so we'll be detecting and we will execute</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/438-1
+01:06:17.651 --> 01:06:22.348
+<v LOKESH S .>the safety help button. OK,
+some cases what happens the entire system</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/438-2
+01:06:22.348 --> 01:06:27.917
+<v LOKESH S .>get struggled or entire system or entire
+process request it will be gets stagnated</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/438-3
+01:06:27.917 --> 01:06:32.278
+<v LOKESH S .>because of the deadlock reduction.
+So I need to make a recovery.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/439-0
+01:06:32.678 --> 01:06:37.981
+<v LOKESH S .>So first I need to identify the deadlock,
+then what are the several instances are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/439-1
+01:06:37.981 --> 01:06:42.054
+<v LOKESH S .>held by the deadlock,
+look for several alternative or look for</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/439-2
+01:06:42.054 --> 01:06:46.452
+<v LOKESH S .>the alternative availability,
+then all the possible operation I can</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/439-3
+01:06:46.452 --> 01:06:50.267
+<v LOKESH S .>perform to recover it.
+So this is the basic process bigger</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/439-4
+01:06:50.267 --> 01:06:52.918
+<v LOKESH S .>behind this. So the what are the process?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/440-0
+01:06:54.518 --> 01:06:58.810
+<v LOKESH S .>To identify for the deadlock,
+then we will be abort all the deadlock to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/440-1
+01:06:58.810 --> 01:07:02.089
+<v LOKESH S .>process. OK,
+simply I will just stop executing that or</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/440-2
+01:07:02.089 --> 01:07:06.739
+<v LOKESH S .>I will abort it first one process at a
+time until the elimination of deadlock</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/440-3
+01:07:06.739 --> 01:07:09.362
+<v LOKESH S .>cycle,
+then abort all the deadlock process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/440-4
+01:07:09.362 --> 01:07:13.118
+<v LOKESH S .>So whatever the deadlock process are
+there, it will abort all.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/441-0
+01:07:13.558 --> 01:07:18.438
+<v LOKESH S .>So the resources like a resources,
+it will be preempt and it will be a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/441-1
+01:07:18.438 --> 01:07:21.600
+<v LOKESH S .>rollback.
+So this is the this is the way like</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/441-2
+01:07:21.600 --> 01:07:25.449
+<v LOKESH S .>preemption is I will stop the current
+training process,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/441-3
+01:07:25.449 --> 01:07:30.947
+<v LOKESH S .>I will stop the current training process,
+then I will roll back to the previous</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/441-4
+01:07:30.947 --> 01:07:33.078
+<v LOKESH S .>state, I will roll back to the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/442-0
+01:07:33.918 --> 01:07:37.818
+<v LOKESH S .>In previous state,
+so once I roll back to the previous stage,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/442-1
+01:07:37.818 --> 01:07:41.717
+<v LOKESH S .>so the deadlock recovery and deduction it
+will be done. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/442-2
+01:07:41.717 --> 01:07:46.183
+<v LOKESH S .>so what are the ways I will do?
+I will do process termination to abort</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/442-3
+01:07:46.183 --> 01:07:50.648
+<v LOKESH S .>all the deadlock process and I run one
+process at a time to remove it,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/442-4
+01:07:50.648 --> 01:07:53.038
+<v LOKESH S .>or I can remove one process at a time.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/443-0
+01:07:53.318 --> 01:07:59.896
+<v LOKESH S .>Then I will check whether the deadlock is
+resolved. If it is resolved, fine.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/443-1
+01:07:59.896 --> 01:08:03.655
+<v LOKESH S .>Otherwise,
+I need to preempt the process or</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/443-2
+01:08:03.655 --> 01:08:08.695
+<v LOKESH S .>resources. Okay,
+so first is like the appropriate solution</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/443-3
+01:08:08.695 --> 01:08:12.198
+<v LOKESH S .>once the deadlock is occurred, so 1i can.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/444-0
+01:08:14.438 --> 01:08:15.078
+<v LOKESH S .>Preempt.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/445-0
+01:08:17.638 --> 01:08:18.998
+<v LOKESH S .>The process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/446-0
+01:08:21.398 --> 01:08:23.638
+<v LOKESH S .>Second resource.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/447-0
+01:08:28.438 --> 01:08:31.662
+<v LOKESH S .>Preemption.
+So I will do resource preemptions like</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/447-1
+01:08:31.662 --> 01:08:35.708
+<v LOKESH S .>now to eliminate the deadlock by using
+the resource preemption.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/447-2
+01:08:35.708 --> 01:08:40.892
+<v LOKESH S .>So which will be successfully preempted
+some resources from the process which you</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/447-3
+01:08:40.892 --> 01:08:45.317
+<v LOKESH S .>which gives these process to other
+process until a deadlock is broke.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/447-4
+01:08:45.317 --> 01:08:46.518
+<v LOKESH S .>So will be keep on.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/448-0
+01:08:47.158 --> 01:08:51.907
+<v LOKESH S .>Removing the process and which process
+are which process have a request and the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/448-1
+01:08:51.907 --> 01:08:55.825
+<v LOKESH S .>particle resources are available,
+we will allocate the resources.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/448-2
+01:08:55.825 --> 01:09:00.218
+<v LOKESH S .>That is a resource allocation.
+So somewhere I need to tell the resources.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/448-3
+01:09:00.218 --> 01:09:05.026
+<v LOKESH S .>Okay, somewhere I am removing a process,
+somewhere I need to tell the resources,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/448-4
+01:09:05.026 --> 01:09:07.638
+<v LOKESH S .>stop the resources for allocate
+allocating.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-0
+01:09:08.278 --> 01:09:11.869
+<v LOKESH S .>Even though they are using,
+I will stop it then we will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-1
+01:09:11.869 --> 01:09:15.277
+<v LOKESH S .>reallocated.
+So that is also in another way we will do.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-2
+01:09:15.277 --> 01:09:20.267
+<v LOKESH S .>So simple thing is like I will select the
+victim which process makes the data and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-3
+01:09:20.267 --> 01:09:23.432
+<v LOKESH S .>roll back to the beginning. Okay,
+making into this.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-4
+01:09:23.432 --> 01:09:27.875
+<v LOKESH S .>So this is the part that I need to cover
+during the contact session fix.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/449-5
+01:09:27.875 --> 01:09:29.518
+<v LOKESH S .>So we will go with today's.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/450-0
+01:09:31.478 --> 01:09:31.958
+<v LOKESH S .>Alright.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/451-0
+01:09:34.838 --> 01:09:39.958
+<v LOKESH S .>Conduct session 7 Okay,
+so I'll take a minute break.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/452-0
+01:09:41.238 --> 01:09:45.478
+<v LOKESH S .>Or about having water.
+Then we will start with yeah.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/453-0
+01:09:47.358 --> 01:09:51.251
+<v LOKESH S .>Today's part like memory management,
+primarily we are going to discuss on</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/453-1
+01:09:51.251 --> 01:09:52.198
+<v LOKESH S .>memory management.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/485-0
+01:13:46.038 --> 01:13:46.838
+<v LOKESH S .>We'll start.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/488-0
+01:13:57.318 --> 01:14:02.930
+<v LOKESH S .>So we today is actually we started
+already, we have done with the bank.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/488-1
+01:14:02.930 --> 01:14:07.840
+<v LOKESH S .>So that was actually the plan.
+So then we will go for a memory</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/488-2
+01:14:07.840 --> 01:14:11.737
+<v LOKESH S .>management.
+So various memory management strategy</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/488-3
+01:14:11.737 --> 01:14:12.438
+<v LOKESH S .>swapping.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/489-0
+01:14:13.958 --> 01:14:21.023
+<v LOKESH S .>Unused memory allocation, paging,
+contact session in terms of segmentation,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/489-1
+01:14:21.023 --> 01:14:26.600
+<v LOKESH S .>virtual memory management, demand paging,
+and trace paging.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/489-2
+01:14:26.600 --> 01:14:33.758
+<v LOKESH S .>So we will try to cover this part in
+contact session today and in this part.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/490-0
+01:14:33.878 --> 01:14:39.718
+<v LOKESH S .>Like only this part in contact session 8,
+okay, along with the quick revision.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/491-0
+01:14:43.718 --> 01:14:48.893
+<v LOKESH S .>So primarily the memory management within
+the operating system,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/491-1
+01:14:48.893 --> 01:14:55.443
+<v LOKESH S .>primarily it has more responsibility in
+managing the main memories. For example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/491-2
+01:14:55.443 --> 01:15:02.317
+<v LOKESH S .>it allocates the main memory to a process
+deallocation when a process is terminated,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/491-3
+01:15:02.317 --> 01:15:06.198
+<v LOKESH S .>so you are creating a process,
+it is executing.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/492-0
+01:15:06.518 --> 01:15:12.633
+<v LOKESH S .>So you need to allocate the memory
+process and you need to de allocate when</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/492-1
+01:15:12.633 --> 01:15:18.667
+<v LOKESH S .>the process required terminations then
+maybe tracking is used or like free</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/492-2
+01:15:18.667 --> 01:15:24.863
+<v LOKESH S .>memory freeing the memory part address
+translations I want to store like the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/492-3
+01:15:24.863 --> 01:15:27.598
+<v LOKESH S .>party paginations need to be done.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/493-0
+01:15:27.958 --> 01:15:33.936
+<v LOKESH S .>Address translations, memory protections,
+and virtual memory management.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/493-1
+01:15:33.936 --> 01:15:38.521
+<v LOKESH S .>So all these are essentially it required
+to handle. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/493-2
+01:15:38.521 --> 01:15:41.878
+<v LOKESH S .>so consider you suppose like for example.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/494-0
+01:15:43.798 --> 01:15:44.958
+<v LOKESH S .>The next line.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/495-0
+01:15:47.158 --> 01:15:52.318
+<v LOKESH S .>OK, so before going for the segmentation,
+I'll just give you an example.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/496-0
+01:16:00.838 --> 01:16:12.678
+<v LOKESH S .>So consider you have a cloud cloud on a
+cloud virtual machine have some 16 GB.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/497-0
+01:16:14.038 --> 01:16:14.358
+<v LOKESH S .>Yeah.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/498-0
+01:16:23.558 --> 01:16:27.625
+<v LOKESH S .>Okay,
+so in a cloud we have 16 GB of virtual</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/498-1
+01:16:27.625 --> 01:16:33.318
+<v LOKESH S .>RAM that we are having. Okay,
+so for executing my application.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/499-0
+01:16:34.758 --> 01:16:39.117
+<v LOKESH S .>So I am going for executing my
+applications.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/499-1
+01:16:39.117 --> 01:16:46.867
+<v LOKESH S .>I may require for OS it may take 3 GB.
+Imagine or my database DB takes around 6</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/499-2
+01:16:46.867 --> 01:16:47.158
+<v LOKESH S .>GB.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/500-0
+01:16:49.838 --> 01:16:51.558
+<v LOKESH S .>And my application server.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/501-0
+01:16:53.718 --> 01:16:55.638
+<v LOKESH S .>Application server.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/502-0
+01:16:57.078 --> 01:16:58.678
+<v LOKESH S .>874 GB.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/503-0
+01:17:00.918 --> 01:17:08.150
+<v LOKESH S .>Maybe then I required monitoring service,
+right? So for monitoring service,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/503-1
+01:17:08.150 --> 01:17:09.958
+<v LOKESH S .>it may take one GB.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/504-0
+01:17:11.798 --> 01:17:17.398
+<v LOKESH S .>And for remaining any other processes
+running remaining I have like 2G.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/505-0
+01:17:20.158 --> 01:17:29.878
+<v LOKESH S .>So 16 GB 3 + 699 + 41314 is over and the
+balances.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/506-0
+01:17:33.478 --> 01:17:35.318
+<v LOKESH S .>My balance is like 2 GB.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/507-0
+01:17:36.958 --> 01:17:40.038
+<v LOKESH S .>Okay, so sorry.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/508-0
+01:17:42.838 --> 01:17:43.318
+<v LOKESH S .>From now.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/509-0
+01:17:44.518 --> 01:17:50.659
+<v LOKESH S .>How OS manages the available memory to
+ensure that the process uses all the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/509-1
+01:17:50.659 --> 01:17:52.598
+<v LOKESH S .>permitted address space.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/510-0
+01:17:54.038 --> 01:18:00.118
+<v LOKESH S .>So here it very important like CPU
+performance alone does not determine the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/510-1
+01:18:00.118 --> 01:18:05.158
+<v LOKESH S .>application performance,
+memory availability and accessing the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/510-2
+01:18:05.158 --> 01:18:10.278
+<v LOKESH S .>memory or accessing the latency and the
+memory is also matters.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/510-3
+01:18:10.278 --> 01:18:12.678
+<v LOKESH S .>So how it able to manage that?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/511-0
+01:18:12.998 --> 01:18:14.038
+<v LOKESH S .>By having a bad.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/512-0
+01:18:15.358 --> 01:18:18.512
+<v LOKESH S .>Okay,
+so for this it is very importantly it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/512-1
+01:18:18.512 --> 01:18:23.889
+<v LOKESH S .>required our memory allocation strategy
+that is memory segmentation. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/512-2
+01:18:23.889 --> 01:18:28.691
+<v LOKESH S .>so 16 GB of memory is there but I need to
+provide 16 GB of memory.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/512-3
+01:18:28.691 --> 01:18:33.996
+<v LOKESH S .>So my memories are I need to divide the
+memory for my application service</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/512-4
+01:18:33.996 --> 01:18:35.358
+<v LOKESH S .>application server.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/513-0
+01:18:35.558 --> 01:18:41.087
+<v LOKESH S .>Who is database and monitoring and I will
+be having a process 2 GB on the process</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/513-1
+01:18:41.087 --> 01:18:46.751
+<v LOKESH S .>to ensure that whatever the address space
+is requesting for further use that we are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/513-2
+01:18:46.751 --> 01:18:50.797
+<v LOKESH S .>going to provide it.
+So how we handle this first 2 concepts</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/513-3
+01:18:50.797 --> 01:18:54.438
+<v LOKESH S .>that I would like to highlight is
+segmentation. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/513-4
+01:18:54.438 --> 01:18:56.798
+<v LOKESH S .>so why you required a segmentation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/514-0
+01:18:57.078 --> 01:19:00.398
+<v LOKESH S .>Okay, so as we mentioned, like I have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/516-0
+01:19:07.078 --> 01:19:07.958
+<v LOKESH S .>I have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/517-0
+01:19:13.158 --> 01:19:19.652
+<v LOKESH S .>Zero to 16 KB for example. OK,
+now I need to make sure that like the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/517-1
+01:19:19.652 --> 01:19:27.276
+<v LOKESH S .>available memory allocation so where I
+can allocate a single processor stored at</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/517-2
+01:19:27.276 --> 01:19:32.358
+<v LOKESH S .>a different location. OK,
+so first is like a process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/518-0
+01:19:32.438 --> 01:19:35.461
+<v LOKESH S .>Generally divided into variable size
+segments,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/518-1
+01:19:35.461 --> 01:19:39.769
+<v LOKESH S .>so each process may be divided into
+segments and each segments are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/518-2
+01:19:39.769 --> 01:19:43.435
+<v LOKESH S .>represented as a logical part of the
+program. Generally,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/518-3
+01:19:43.435 --> 01:19:48.773
+<v LOKESH S .>means the segment need to be need not to
+be generally stored next to each other in</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/518-4
+01:19:48.773 --> 01:19:52.438
+<v LOKESH S .>the physical memory in a different
+location we can have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/519-0
+01:19:52.718 --> 01:19:56.689
+<v LOKESH S .>And different segments may have a
+different size. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/519-1
+01:19:56.689 --> 01:20:01.085
+<v LOKESH S .>so generally we have in your syllabus
+catch book, if you see,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/519-2
+01:20:01.085 --> 01:20:06.262
+<v LOKESH S .>so you have a different process like the
+segmentation part, for example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/519-3
+01:20:06.262 --> 01:20:09.878
+<v LOKESH S .>you have the these are all the different
+segments.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/520-0
+01:20:11.398 --> 01:20:12.118
+<v LOKESH S .>Segment one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/521-0
+01:20:13.798 --> 01:20:16.358
+<v LOKESH S .>Segment to segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/522-0
+01:20:19.638 --> 01:20:22.105
+<v LOKESH S .>Segment,
+so like you will be having multiple</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/522-1
+01:20:22.105 --> 01:20:22.598
+<v LOKESH S .>segments.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/523-0
+01:20:26.438 --> 01:20:27.238
+<v LOKESH S .>Take my time.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/524-0
+01:20:33.798 --> 01:20:37.590
+<v LOKESH S .>Segment to and so on. Likewise,
+you will be having a multiple segment</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/524-1
+01:20:37.590 --> 01:20:40.623
+<v LOKESH S .>like it will be you have a you may have a
+data segment,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/524-2
+01:20:40.623 --> 01:20:44.198
+<v LOKESH S .>you may have a code segment like
+different segments, for example.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/525-0
+01:20:49.958 --> 01:20:50.838
+<v LOKESH S .>You may have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/526-0
+01:20:53.958 --> 01:20:54.838
+<v LOKESH S .>4 segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/527-0
+01:20:58.358 --> 01:21:00.998
+<v LOKESH S .>Code segment, data segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/528-0
+01:21:05.518 --> 01:21:07.878
+<v LOKESH S .>Data segment, hip segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/530-0
+01:21:15.238 --> 01:21:16.278
+<v LOKESH S .>Data segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/531-0
+01:21:17.958 --> 01:21:18.998
+<v LOKESH S .>Keep segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/533-0
+01:21:20.598 --> 01:21:21.718
+<v LOKESH S .>Stack segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/535-0
+01:21:25.518 --> 01:21:29.152
+<v LOKESH S .>So different types of stack.
+So core segment primarily handles your</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/535-1
+01:21:29.152 --> 01:21:33.214
+<v LOKESH S .>program instructions and data segment
+handles both your static variable and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/535-2
+01:21:33.214 --> 01:21:37.543
+<v LOKESH S .>then global variables if you are using
+and heap segment helps you to dynamically</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/535-3
+01:21:37.543 --> 01:21:41.925
+<v LOKESH S .>allocate the objects and stack helps you
+to number of function calls that you are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/535-4
+01:21:41.925 --> 01:21:44.918
+<v LOKESH S .>doing and number of local variables that
+you are doing.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/536-0
+01:21:45.398 --> 01:21:48.278
+<v LOKESH S .>So this is the way the segmentation is
+iterated will be done.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/537-0
+01:21:49.478 --> 01:21:55.474
+<v LOKESH S .>So how I can connect this like you just
+imagine in your organizations,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/537-1
+01:21:55.474 --> 01:22:02.145
+<v LOKESH S .>you're working in a Java application.
+So just imagine you're working in a Java</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/537-2
+01:22:02.145 --> 01:22:08.056
+<v LOKESH S .>applications, you have JVM,
+so Java virtual machine has to manage the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/537-3
+01:22:08.056 --> 01:22:09.238
+<v LOKESH S .>local runtime.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/538-0
+01:22:09.478 --> 01:22:12.844
+<v LOKESH S .>Areas.
+So when I want to execute the local</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/538-1
+01:22:12.844 --> 01:22:16.758
+<v LOKESH S .>runtime areas,
+I require 2 things: one is a cheap</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/538-2
+01:22:16.758 --> 01:22:21.924
+<v LOKESH S .>segment and stack segment,
+so that operating system can provide a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/538-3
+01:22:21.924 --> 01:22:27.638
+<v LOKESH S .>process for address space separately and
+then memory mapping separately.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/539-0
+01:22:28.118 --> 01:22:34.738
+<v LOKESH S .>So it helps that the JVM memory area and
+operating system segments are later at</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/539-1
+01:22:34.738 --> 01:22:40.614
+<v LOKESH S .>the same level and it is high,
+but not the same way the implementation</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/539-2
+01:22:40.614 --> 01:22:45.496
+<v LOKESH S .>it will be there. OK,
+so you will you require a particular</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/539-3
+01:22:45.496 --> 01:22:48.558
+<v LOKESH S .>partition, so all the partition like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/540-0
+01:22:48.638 --> 01:22:52.713
+<v LOKESH S .>Data, data stacks, code stacks,
+or code segments,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/540-1
+01:22:52.713 --> 01:22:58.908
+<v LOKESH S .>everything it will be kept in the memory,
+but it need not to be continuous.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/540-2
+01:22:58.908 --> 01:23:04.939
+<v LOKESH S .>It will be non continuous, okay.
+But the next thing is I need to maintain</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/540-3
+01:23:04.939 --> 01:23:08.118
+<v LOKESH S .>the information in a appropriate table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/541-0
+01:23:08.438 --> 01:23:11.474
+<v LOKESH S .>Okay,
+so that is the next part that you are</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/541-1
+01:23:11.474 --> 01:23:16.995
+<v LOKESH S .>going to have segment one, segment 2,
+segment 3 here also you have segment one,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/541-2
+01:23:16.995 --> 01:23:21.204
+<v LOKESH S .>segment 2, so different segment,
+data segment, heap segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/541-3
+01:23:21.204 --> 01:23:26.724
+<v LOKESH S .>Now I want to maintain the information
+how these informations are stored and it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/541-4
+01:23:26.724 --> 01:23:28.518
+<v LOKESH S .>is a non continuous first.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/542-0
+01:23:30.078 --> 01:23:32.118
+<v LOKESH S .>There's a non continuous.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/543-0
+01:23:33.558 --> 01:23:38.758
+<v LOKESH S .>Continuous and we need to maintain the
+segment table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/544-0
+01:23:40.358 --> 01:23:45.997
+<v LOKESH S .>We need to maintain an segment table so
+that only we need to maintain a segment</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/544-1
+01:23:45.997 --> 01:23:51.495
+<v LOKESH S .>table so that only I can able to maintain
+the its logical segmentation to the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/544-2
+01:23:51.495 --> 01:23:55.725
+<v LOKESH S .>physical memory.
+So which segment it stores in which block.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/544-3
+01:23:55.725 --> 01:24:00.518
+<v LOKESH S .>So I need to provide 2 informations here.
+I need to provide one is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/545-0
+01:24:00.558 --> 01:24:02.918
+<v LOKESH S .>I need to provide base address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/546-0
+01:24:06.038 --> 01:24:10.094
+<v LOKESH S .>I need to provide base address.
+I need to provide limit.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/546-1
+01:24:10.094 --> 01:24:13.723
+<v LOKESH S .>What is the limit?
+What is the segmentation of the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/546-2
+01:24:13.723 --> 01:24:18.277
+<v LOKESH S .>particular block you made? Okay,
+so segment table consists of 2</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/546-3
+01:24:18.277 --> 01:24:20.838
+<v LOKESH S .>information basically to understand.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/547-0
+01:24:22.118 --> 01:24:22.838
+<v LOKESH S .>Oneness.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/548-0
+01:24:25.958 --> 01:24:26.998
+<v LOKESH S .>Base address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/549-0
+01:24:28.518 --> 01:24:29.958
+<v LOKESH S .>Where is the starting address?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/550-0
+01:24:32.718 --> 01:24:37.478
+<v LOKESH S .>Another one as we required limits.
+So which limit?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/551-0
+01:24:39.158 --> 01:24:44.502
+<v LOKESH S .>That you're going to stop. OK,
+so you see the part. So as I mentioned,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/551-1
+01:24:44.502 --> 01:24:49.846
+<v LOKESH S .>I will be having a segmentation table.
+It contains 2 main information.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/551-2
+01:24:49.846 --> 01:24:53.233
+<v LOKESH S .>One is a base address,
+another one is limit.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/551-3
+01:24:53.233 --> 01:24:58.878
+<v LOKESH S .>So it is a base address of the segment.
+So for example, it put us a block.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/552-0
+01:24:59.318 --> 01:25:05.923
+<v LOKESH S .>Okay, so zero. So zero, for example,
+I have divided different segmentation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/552-1
+01:25:05.923 --> 01:25:13.049
+<v LOKESH S .>Okay, I have a different segmentation.
+So I have this is 100 and this may be 200,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/552-2
+01:25:13.049 --> 01:25:18.958
+<v LOKESH S .>this may be 500, this may be 650,
+this may be 700, this may be 850.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/553-0
+01:25:19.318 --> 01:25:24.950
+<v LOKESH S .>Or something like that. Okay,
+so the base address, for example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/553-1
+01:25:24.950 --> 01:25:32.342
+<v LOKESH S .>the base address is base address is zero.
+So I have segment one here and my segment</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/553-2
+01:25:32.342 --> 01:25:37.798
+<v LOKESH S .>2 will be here. Base address is 650,
+so segment segment zero.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/554-0
+01:25:40.038 --> 01:25:41.158
+<v LOKESH S .>0.0 is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/555-0
+01:25:43.078 --> 01:25:45.478
+<v LOKESH S .>Treatment oneness zero.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/556-0
+01:25:48.838 --> 01:25:55.798
+<v LOKESH S .>Segment 2 is like 650. Okay,
+this is the base address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/557-0
+01:26:01.718 --> 01:26:03.078
+<v LOKESH S .>This is my base setup.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/558-0
+01:26:05.838 --> 01:26:10.270
+<v LOKESH S .>And how what is the length of the
+particle segment?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/558-1
+01:26:10.270 --> 01:26:17.514
+<v LOKESH S .>So length of the particle segment is like
+it may go up to 35, this may go up to 665.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/558-2
+01:26:17.514 --> 01:26:21.605
+<v LOKESH S .>Okay,
+so the fastest segment one is in the zero</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/558-3
+01:26:21.605 --> 01:26:24.758
+<v LOKESH S .>th location and it goes the limit is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/559-0
+01:26:25.238 --> 01:26:31.958
+<v LOKESH S .>One to 35 out of 60 or out of 100 out of
+100 uses 60. This is the limit.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/560-0
+01:26:33.438 --> 01:26:45.429
+<v LOKESH S .>The link and segment 2 starts from 650
+and it may have 50 so 650 + 50 is equal</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/560-1
+01:26:45.429 --> 01:26:50.438
+<v LOKESH S .>to 700 for example so it will be.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/561-0
+01:26:51.638 --> 01:26:54.638
+<v LOKESH S .>Store up to 5700, so that is a limit.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/562-0
+01:26:56.678 --> 01:27:04.964
+<v LOKESH S .>So why and what need a segmentation like?
+Why and what is the primary need of the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/562-1
+01:27:04.964 --> 01:27:06.278
+<v LOKESH S .>segmentation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/563-0
+01:27:11.478 --> 01:27:17.591
+<v LOKESH S .>So when I say need first thing is
+generally when I divide the pages,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/563-1
+01:27:17.591 --> 01:27:22.906
+<v LOKESH S .>so when we do paging,
+paging divides the process into fixed</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/563-2
+01:27:22.906 --> 01:27:28.752
+<v LOKESH S .>number of blocks. Okay,
+so why we need segmentation where when we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/563-3
+01:27:28.752 --> 01:27:29.638
+<v LOKESH S .>do paging?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/566-0
+01:27:40.118 --> 01:27:42.758
+<v LOKESH S .>Reading it goes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/567-0
+01:27:44.198 --> 01:27:47.158
+<v LOKESH S .>Pixel size blocks.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/568-0
+01:27:48.438 --> 01:27:53.311
+<v LOKESH S .>Will go with the fixed size blocks.
+When I go with the fixed size blocks,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/568-1
+01:27:53.311 --> 01:27:56.208
+<v LOKESH S .>the division is based upon the memory
+size,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/568-2
+01:27:56.208 --> 01:27:59.435
+<v LOKESH S .>not on the logical structure of a program.
+Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/568-3
+01:27:59.435 --> 01:28:03.781
+<v LOKESH S .>so dot it is not based upon any logical
+structure of the program,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/568-4
+01:28:03.781 --> 01:28:07.798
+<v LOKESH S .>it is only based upon the memory size.
+So then what happens?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/569-0
+01:28:08.718 --> 01:28:13.011
+<v LOKESH S .>A main memory have a large function,
+a library function have very small,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/569-1
+01:28:13.011 --> 01:28:17.715
+<v LOKESH S .>a data may have large, stack may be small,
+heat may be small, but what happens?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/569-2
+01:28:17.715 --> 01:28:21.478
+<v LOKESH S .>You will be allocating fixed things.
+It will be untry replaced.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/571-0
+01:28:29.038 --> 01:28:34.328
+<v LOKESH S .>Readily completely underutilization.
+So what we need to do is we need to</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/571-1
+01:28:34.328 --> 01:28:39.762
+<v LOKESH S .>divide all the process in into the form
+of pages regardless of fact of the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/571-2
+01:28:39.762 --> 01:28:44.545
+<v LOKESH S .>process of related part.
+So we will be allocating only what exact</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/571-3
+01:28:44.545 --> 01:28:50.196
+<v LOKESH S .>location or like we will divide the
+segment and appropriate location which is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/571-4
+01:28:50.196 --> 01:28:51.718
+<v LOKESH S .>available we will be.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/572-0
+01:28:51.918 --> 01:28:57.176
+<v LOKESH S .>Providing to it in that cases what
+happens like it helps you to divide all</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/572-1
+01:28:57.176 --> 01:29:01.733
+<v LOKESH S .>the sub task separately.
+So main task will be there and you will</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/572-2
+01:29:01.733 --> 01:29:06.009
+<v LOKESH S .>be having various sub task one and sub
+task 2 will be there.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/572-3
+01:29:06.009 --> 01:29:10.846
+<v LOKESH S .>So physical memory allocation where
+software provides a segmentation</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/572-4
+01:29:10.846 --> 01:29:12.318
+<v LOKESH S .>generally provides a.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/573-0
+01:29:13.158 --> 01:29:17.058
+<v LOKESH S .>Different logical view view when compared
+to the segmentation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/573-1
+01:29:17.058 --> 01:29:21.886
+<v LOKESH S .>So most of the modern system often uses
+pg rather than the classical hardware</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/573-2
+01:29:21.886 --> 01:29:25.291
+<v LOKESH S .>segmentation,
+but it works like the logical session is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/573-3
+01:29:25.291 --> 01:29:29.067
+<v LOKESH S .>primarily helps you to understand what is
+the main function,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/573-4
+01:29:29.067 --> 01:29:32.038
+<v LOKESH S .>what is the sub function,
+how I can divide the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/574-0
+01:29:32.518 --> 01:29:38.245
+<v LOKESH S .>Main program into multiple calls or
+multiple subroutines to execute. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/574-1
+01:29:38.245 --> 01:29:42.827
+<v LOKESH S .>so that is the way that other
+segmentation it will be done.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/574-2
+01:29:42.827 --> 01:29:44.278
+<v LOKESH S .>So here we can see.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/575-0
+01:29:47.878 --> 01:29:53.130
+<v LOKESH S .>So we have main program and we have a T
+statement and from this we have a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/575-1
+01:29:53.130 --> 01:29:58.594
+<v LOKESH S .>subroutine and we have another subroutine.
+So what happens if we have a main</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/575-2
+01:29:58.594 --> 01:30:01.504
+<v LOKESH S .>function?
+So main function divide into 2</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/575-3
+01:30:01.504 --> 01:30:05.478
+<v LOKESH S .>subroutines,
+sub one and it will be divided into sub 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/576-0
+01:30:08.038 --> 01:30:14.105
+<v LOKESH S .>So sub programs it may perform only one
+task and sub 2 may perform another task.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/576-1
+01:30:14.105 --> 01:30:20.247
+<v LOKESH S .>So segmentation primarily a main program,
+a logical unit sub separate 2 different</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/576-2
+01:30:20.247 --> 01:30:26.464
+<v LOKESH S .>sub programs or 2 different variable size
+segmentation so that it can do I can see</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/576-3
+01:30:26.464 --> 01:30:26.838
+<v LOKESH S .>like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/577-0
+01:30:28.118 --> 01:30:31.798
+<v LOKESH S .>How I can relate this to your industry
+application is like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/579-0
+01:30:34.358 --> 01:30:39.638
+<v LOKESH S .>Consider in any industry in enterprise
+applications if you take any enterprise.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/582-0
+01:30:54.918 --> 01:30:58.261
+<v LOKESH S .>Any enterprise application you just
+remember.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/582-1
+01:30:58.261 --> 01:31:01.677
+<v LOKESH S .>So there may be even in your ODC,
+for example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/582-2
+01:31:01.677 --> 01:31:07.781
+<v LOKESH S .>you have some authentication model, right?
+So you have authentication model and you</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/582-3
+01:31:07.781 --> 01:31:13.595
+<v LOKESH S .>may have payment processing somewhere,
+payment processing unit somewhere or you</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/582-4
+01:31:13.595 --> 01:31:13.958
+<v LOKESH S .>have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/583-0
+01:31:13.998 --> 01:31:15.878
+<v LOKESH S .>Reporting model, something.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/584-0
+01:31:18.278 --> 01:31:20.358
+<v LOKESH S .>Reporting modules you will be having.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/585-0
+01:31:22.678 --> 01:31:22.758
+<v LOKESH S .>Ahh.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/587-0
+01:31:24.598 --> 01:31:30.590
+<v LOKESH S .>Furnace authentication payment report
+module where I can use even I can tell</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/587-1
+01:31:30.590 --> 01:31:33.158
+<v LOKESH S .>you in database access TV access.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/589-0
+01:31:36.678 --> 01:31:40.150
+<v LOKESH S .>So,
+DB access all here like we can utilise</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/589-1
+01:31:40.150 --> 01:31:46.286
+<v LOKESH S .>the enterprise applications in terms of
+communication, in terms of payment,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/589-2
+01:31:46.286 --> 01:31:51.292
+<v LOKESH S .>or in terms of reporting,
+or in terms of database, we can do.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/589-3
+01:31:51.292 --> 01:31:54.118
+<v LOKESH S .>So what happens when we have the...</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/590-0
+01:31:55.318 --> 01:32:01.220
+<v LOKESH S .>Option so we can clearly use a logical
+suppression into a different component so</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/590-1
+01:32:01.220 --> 01:32:06.830
+<v LOKESH S .>we can provide a sharing access to the
+permissions and we can do the sharing</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/590-2
+01:32:06.830 --> 01:32:10.254
+<v LOKESH S .>requirement.
+So most of the modern SE software</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/590-3
+01:32:10.254 --> 01:32:15.718
+<v LOKESH S .>architecture is not as a as works on
+based upon hardware segmentation but.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/593-0
+01:32:15.838 --> 01:32:19.606
+<v LOKESH S .>They uses the same analogy when they use
+for the paging. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/593-1
+01:32:19.606 --> 01:32:23.793
+<v LOKESH S .>so how it'll helps you how it'll do the
+addressing, but that is very,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/593-2
+01:32:23.793 --> 01:32:27.262
+<v LOKESH S .>very important.
+So we'll have translate look aside buffer</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/593-3
+01:32:27.262 --> 01:32:31.090
+<v LOKESH S .>that is a translation of logical address
+into physical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/593-4
+01:32:31.090 --> 01:32:34.918
+<v LOKESH S .>We need to convert their logical address
+into physical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/594-0
+01:32:35.198 --> 01:32:40.020
+<v LOKESH S .>So that we can able to implement the
+segmentations in effectively. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/594-1
+01:32:40.020 --> 01:32:44.706
+<v LOKESH S .>so generally when I want to do a logical
+address to physical memory,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/594-2
+01:32:44.706 --> 01:32:49.393
+<v LOKESH S .>I required a logical address space.
+I required a segmentation table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/594-3
+01:32:49.393 --> 01:32:54.758
+<v LOKESH S .>I'll combine this and I will store the
+store into it into the physical memory.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/595-0
+01:32:54.798 --> 01:32:56.518
+<v LOKESH S .>OK, so how we'll see?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/596-0
+01:33:00.358 --> 01:33:07.318
+<v LOKESH S .>How we have segmentation number and then
+offset how actually this works.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/599-0
+01:33:17.318 --> 01:33:20.598
+<v LOKESH S .>So imagine like you have logical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/600-0
+01:33:27.558 --> 01:33:29.318
+<v LOKESH S .>You have segmentation table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/601-0
+01:33:32.918 --> 01:33:34.678
+<v LOKESH S .>Segment number or segment table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/602-0
+01:33:36.678 --> 01:33:40.518
+<v LOKESH S .>Then you have physical memory.
+I will write physical memory here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/603-0
+01:33:46.198 --> 01:33:47.318
+<v LOKESH S .>Just a minute, okay.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/604-0
+01:33:53.078 --> 01:33:59.944
+<v LOKESH S .>Suppose the 16 bit address used with 4
+bit for a segment numbers. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/604-1
+01:33:59.944 --> 01:34:07.668
+<v LOKESH S .>so the 16 bit 16 bit address is used with
+a 4 bit of segment numbers and 12 bits</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/604-2
+01:34:07.668 --> 01:34:13.198
+<v LOKESH S .>for the segment offset.
+So the maximum size is like 4096.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/605-0
+01:34:13.558 --> 01:34:18.111
+<v LOKESH S .>And maximum number segment can be
+referred as X60. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/605-1
+01:34:18.111 --> 01:34:23.160
+<v LOKESH S .>see now what happens like when I want to
+I have some blocks,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/605-2
+01:34:23.160 --> 01:34:27.878
+<v LOKESH S .>some blocks of address OK or some blocks
+of blocks here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/606-0
+01:34:29.238 --> 01:34:33.867
+<v LOKESH S .>So different blocks are there.
+Now what I do is I have a segment in I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/606-1
+01:34:33.867 --> 01:34:36.976
+<v LOKESH S .>have in a segmentation table.
+I have 2 things,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/606-2
+01:34:36.976 --> 01:34:39.158
+<v LOKESH S .>one is a base and I have a limit.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/607-0
+01:34:40.598 --> 01:34:44.278
+<v LOKESH S .>For example, I store 1000, it has 500.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/608-0
+01:34:45.598 --> 01:34:49.161
+<v LOKESH S .>So the base address is 1000 and it has
+1500.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/608-1
+01:34:49.161 --> 01:34:53.358
+<v LOKESH S .>So then I have second address call 2000.
+I have 800.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/609-0
+01:34:55.318 --> 01:35:03.090
+<v LOKESH S .>So I have 800 now what it does so it will
+do base plus limit check base plus limit</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/609-1
+01:35:03.090 --> 01:35:10.301
+<v LOKESH S .>check that is base summation with the
+offset value then it will allocate the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/609-2
+01:35:10.301 --> 01:35:15.638
+<v LOKESH S .>code it will allocate the code where
+actually it starts.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/610-0
+01:35:16.038 --> 01:35:22.023
+<v LOKESH S .>And which part of the memory is
+unallocated or which part of the memory</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/610-1
+01:35:22.023 --> 01:35:27.259
+<v LOKESH S .>is not yet used? OK,
+so that is called as address translation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/610-2
+01:35:27.259 --> 01:35:33.410
+<v LOKESH S .>So now what happens so it will in a
+physical memory it will store base is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/610-3
+01:35:33.410 --> 01:35:35.238
+<v LOKESH S .>1000 basis 1000 OK so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/611-0
+01:35:36.198 --> 01:35:41.638
+<v LOKESH S .>Base addresses 1000 and it will mention
+which part of the memory is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/612-0
+01:35:42.918 --> 01:35:47.078
+<v LOKESH S .>Unallocated.
+Which part of the number is unallocated?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/613-0
+01:35:49.398 --> 01:35:54.144
+<v LOKESH S .>The 1000 we have it uses 1500,
+maybe the block size may be 500,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/613-1
+01:35:54.144 --> 01:36:00.225
+<v LOKESH S .>so another it is 500 likewise it will be
+provide so it provide for each and every</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/613-2
+01:36:00.225 --> 01:36:06.157
+<v LOKESH S .>process for data segmentation or heap
+segmentation or a stack segmentation or a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/613-3
+01:36:06.157 --> 01:36:08.678
+<v LOKESH S .>code segmentation it will provide.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/614-0
+01:36:09.078 --> 01:36:13.478
+<v LOKESH S .>What is starting address?
+What is segment size? How much?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/615-0
+01:36:15.238 --> 01:36:20.118
+<v LOKESH S .>Blocks are segmented and what is not what
+is not.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/616-0
+01:36:23.238 --> 01:36:26.367
+<v LOKESH S .>Segmented and what are the unallocated
+memory space?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/616-1
+01:36:26.367 --> 01:36:29.318
+<v LOKESH S .>So all these information are it will be
+provided.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/617-0
+01:36:32.358 --> 01:36:34.278
+<v LOKESH S .>Do you have any doubt segmentation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/620-0
+01:36:51.718 --> 01:36:57.668
+<v LOKESH S .>You have any doubt? Yeah,
+like so if you have any doubt like how we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/620-1
+01:36:57.668 --> 01:37:04.668
+<v LOKESH S .>got 496 is like the segment number of
+segments number of segment is equal to we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/620-2
+01:37:04.668 --> 01:37:08.518
+<v LOKESH S .>have 16 that is a 2 power 4 is equal to
+16.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/621-0
+01:37:09.878 --> 01:37:10.678
+<v LOKESH S .>Okay, now.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/622-0
+01:37:12.678 --> 01:37:16.059
+<v LOKESH S .>They say 12 bits of segment offset,
+so maximum size,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/622-1
+01:37:16.059 --> 01:37:17.718
+<v LOKESH S .>but then what I can do is.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/623-0
+01:37:19.118 --> 01:37:28.598
+<v LOKESH S .>2 power for around 884096, 4096,
+that is the maximum segment.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/624-0
+01:37:30.918 --> 01:37:37.678
+<v LOKESH S .>What is the maximum segment?
+So 2 power 60 * 2 power 4 is the address</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/624-1
+01:37:37.678 --> 01:37:44.438
+<v LOKESH S .>and maximum they said like 2 power 12 is
+like 4096 bytes of segments.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/625-0
+01:37:52.958 --> 01:37:53.718
+<v LOKESH S .>Yeah, we need help.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-0
+01:37:55.878 --> 01:38:00.083
+<v LOKESH S .>Each time it will identify what is the
+memory space, then it will load,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-1
+01:38:00.083 --> 01:38:03.763
+<v LOKESH S .>load into the memory.
+So once it is identified that there is a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-2
+01:38:03.763 --> 01:38:06.741
+<v LOKESH S .>memory space,
+it will check to locate whether I am</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-3
+01:38:06.741 --> 01:38:10.071
+<v LOKESH S .>having enough memory space to store in
+the first second.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-4
+01:38:10.071 --> 01:38:13.925
+<v LOKESH S .>If the allocated memory is available,
+we can store it. Otherwise,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/626-5
+01:38:13.925 --> 01:38:14.918
+<v LOKESH S .>I need to locate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/627-0
+01:38:15.078 --> 01:38:18.728
+<v LOKESH S .>For the next segment,
+so I will continue it will be keep on</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/627-1
+01:38:18.728 --> 01:38:22.560
+<v LOKESH S .>accommodating or keep on.
+I will check all the segmentation or</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/627-2
+01:38:22.560 --> 01:38:27.426
+<v LOKESH S .>available segmentations to accommodate.
+So load the segment into the respective</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/627-3
+01:38:27.426 --> 01:38:30.894
+<v LOKESH S .>memory resistance,
+then maintain the segmentation table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/627-4
+01:38:30.894 --> 01:38:35.638
+<v LOKESH S .>So that is the major way of converting
+from translation from logical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/628-0
+01:38:35.798 --> 01:38:39.428
+<v LOKESH S .>Into the physical letters by the
+segmentation tool. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/628-1
+01:38:39.428 --> 01:38:44.030
+<v LOKESH S .>so this helps you to maintain a free list
+for the management part. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/628-2
+01:38:44.030 --> 01:38:47.530
+<v LOKESH S .>so this is what I have explained in the
+previous day.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/628-3
+01:38:47.530 --> 01:38:49.798
+<v LOKESH S .>I will just quickly reiterate that.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/629-0
+01:38:58.438 --> 01:39:03.620
+<v LOKESH S .>So we have a main memory control 1I
+already said like under name we have</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/629-1
+01:39:03.620 --> 01:39:07.666
+<v LOKESH S .>different subroutines.
+This is subroutin one and this is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/629-2
+01:39:07.666 --> 01:39:08.518
+<v LOKESH S .>subroutin 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/630-0
+01:39:16.918 --> 01:39:22.948
+<v LOKESH S .>The first mail program have limit is 5,
+it starting address is 3000.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/630-1
+01:39:22.948 --> 01:39:27.318
+<v LOKESH S .>So what happens?
+So its this is the base address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/631-0
+01:39:29.478 --> 01:39:36.351
+<v LOKESH S .>Main base address is the limit okay
+actual block size is 3000 to 4000 is 1000</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/631-1
+01:39:36.351 --> 01:39:42.959
+<v LOKESH S .>but main is allocated only for 500 limit.
+Another one is subroutiners 200.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/631-2
+01:39:42.959 --> 01:39:48.158
+<v LOKESH S .>It activates from 4000 4000 to 2000 4000
+to 2000 occupied.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/632-0
+01:39:48.758 --> 01:39:52.598
+<v LOKESH S .>Another is 4800 to 900, it is occupation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/633-0
+01:39:56.678 --> 01:40:02.617
+<v LOKESH S .>Now once I segmented and I showed the
+base address along with the limit,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/633-1
+01:40:02.617 --> 01:40:09.287
+<v LOKESH S .>So what happens it need to identify what
+are the 3 space available in a allocated</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/633-2
+01:40:09.287 --> 01:40:12.867
+<v LOKESH S .>block.
+So where I can allocate it for alert</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/633-3
+01:40:12.867 --> 01:40:15.958
+<v LOKESH S .>efforts for the next request. So base.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/634-0
+01:40:15.998 --> 01:40:20.770
+<v LOKESH S .>Space address plus limit is equal to the
+total size of the particle segmentation</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/634-1
+01:40:20.770 --> 01:40:25.719
+<v LOKESH S .>allocated the remaining it will be like a
+free so once it is a free we can allocate</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/634-2
+01:40:25.719 --> 01:40:26.838
+<v LOKESH S .>it for further use.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/635-0
+01:40:28.518 --> 01:40:30.438
+<v LOKESH S .>Do you have any doubt at this stage?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/640-0
+01:40:55.318 --> 01:40:56.118
+<v LOKESH S .>Do you have any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/641-0
+01:41:02.678 --> 01:41:06.358
+<v LOKESH S .>So this we discuss about the segmentation
+number.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/642-0
+01:41:08.358 --> 01:41:13.406
+<v LOKESH S .>How the segment appears and what are the
+major advantages of segmentation?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/642-1
+01:41:13.406 --> 01:41:17.108
+<v LOKESH S .>So it does,
+it does not do any internal fragmentation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/642-2
+01:41:17.108 --> 01:41:18.118
+<v LOKESH S .>it does not do.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/643-0
+01:41:22.278 --> 01:41:26.722
+<v LOKESH S .>Any internal fragmentation the blocks are
+there but it does not do any internal</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/643-1
+01:41:26.722 --> 01:41:29.722
+<v LOKESH S .>fragmentations so it maintains the
+segmentation size,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/643-2
+01:41:29.722 --> 01:41:34.332
+<v LOKESH S .>what is the base address and what is the
+limit so that we can identify this is the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/643-3
+01:41:34.332 --> 01:41:38.054
+<v LOKESH S .>basis which is already occupied remaining
+we have space that's it.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/643-4
+01:41:38.054 --> 01:41:40.998
+<v LOKESH S .>So we will check only the average
+segmentation size.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/644-0
+01:41:41.558 --> 01:41:46.830
+<v LOKESH S .>Is larger than the actual page size,
+so it helps you to less overhead overhead.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/644-1
+01:41:46.830 --> 01:41:51.179
+<v LOKESH S .>It is easy to relocate the segment than
+the entire address space.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/644-2
+01:41:51.179 --> 01:41:56.385
+<v LOKESH S .>So segmentation table is less than size,
+so it will be compared and it will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/644-3
+01:41:56.385 --> 01:41:59.482
+<v LOKESH S .>assigned.
+So we have certain disadvantage too,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/644-4
+01:41:59.482 --> 01:42:02.118
+<v LOKESH S .>like it can have external fragmentation.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/645-0
+01:42:02.758 --> 01:42:06.705
+<v LOKESH S .>It is difficult to allocate for any
+continuous allocation,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/645-1
+01:42:06.705 --> 01:42:12.057
+<v LOKESH S .>so that is a major challenge I can say so
+because if there is a no large enough</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/645-2
+01:42:12.057 --> 01:42:15.134
+<v LOKESH S .>memory,
+so it is very difficult to allocate a</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/645-3
+01:42:15.134 --> 01:42:18.278
+<v LOKESH S .>continuous memory allocation,
+so not possible.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/647-0
+01:42:25.438 --> 01:42:28.042
+<v LOKESH S .>Is not possible for any continuous
+allocation,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/647-1
+01:42:28.042 --> 01:42:32.198
+<v LOKESH S .>and it will be variable says partitioning,
+so I have shown in the diagram.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/649-0
+01:42:35.078 --> 01:42:39.718
+<v LOKESH S .>The next is page table. Okay,
+what is this? I'm sorry.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/650-0
+01:42:41.598 --> 01:42:46.702
+<v LOKESH S .>So what is the structure of the page
+table?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/650-1
+01:42:46.702 --> 01:42:56.214
+<v LOKESH S .>So page table are like essentially helps
+you to understand how does the operating</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/650-2
+01:42:56.214 --> 01:43:01.318
+<v LOKESH S .>system manages the memory when a
+processes.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/651-0
+01:43:02.038 --> 01:43:06.655
+<v LOKESH S .>Divided into fixed pages,
+even a process divided into fixed pages,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/651-1
+01:43:06.655 --> 01:43:12.168
+<v LOKESH S .>how it will be managed so that is done
+with help of the paging or a page table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/651-2
+01:43:12.168 --> 01:43:14.994
+<v LOKESH S .>First,
+I would like to highlight what is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/651-3
+01:43:14.994 --> 01:43:18.991
+<v LOKESH S .>actually the paging,
+so then we will see what is the page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/651-4
+01:43:18.991 --> 01:43:20.438
+<v LOKESH S .>table it consists of.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/652-0
+01:43:20.758 --> 01:43:21.038
+<v LOKESH S .>Okay.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/653-0
+01:43:24.838 --> 01:43:25.718
+<v LOKESH S .>Consider.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/654-0
+01:43:31.878 --> 01:43:33.478
+<v LOKESH S .>We have a city.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/655-0
+01:43:38.198 --> 01:43:39.318
+<v LOKESH S .>So we have...</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/656-0
+01:43:42.038 --> 01:43:43.278
+<v LOKESH S .>We have a main number.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/657-0
+01:43:51.958 --> 01:43:54.118
+<v LOKESH S .>We have a main memory.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/659-0
+01:43:57.638 --> 01:44:04.598
+<v LOKESH S .>Now CPU with help of translate look as a
+buffer or translate buffer register.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/661-0
+01:44:05.958 --> 01:44:13.090
+<v LOKESH S .>PTPFID buffer register. Okay,
+now first we will be having the page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/661-1
+01:44:13.090 --> 01:44:18.838
+<v LOKESH S .>which which we want to store.
+So we have page number.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/662-0
+01:44:21.638 --> 01:44:24.358
+<v LOKESH S .>We'll be having offset offset.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/663-0
+01:44:25.878 --> 01:44:32.436
+<v LOKESH S .>Offset.
+So I need to include both this approach</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/663-1
+01:44:32.436 --> 01:44:34.758
+<v LOKESH S .>and this one for.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/664-0
+01:44:37.798 --> 01:44:40.983
+<v LOKESH S .>Sorry,
+I will be using translate look as I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/664-1
+01:44:40.983 --> 01:44:47.280
+<v LOKESH S .>buffer and use. So based upon adding this,
+I will be storing the information into my</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/664-2
+01:44:47.280 --> 01:44:49.798
+<v LOKESH S .>page table. So this is page table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/666-0
+01:44:51.478 --> 01:44:57.872
+<v LOKESH S .>So what did it have? The process P0,
+process P1, process P2, process P3.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/666-1
+01:44:57.872 --> 01:45:05.316
+<v LOKESH S .>Likewise, I will have a different process.
+So I will check the process then to store</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/666-2
+01:45:05.316 --> 01:45:09.958
+<v LOKESH S .>this. Okay,
+so this is actually the logical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/667-0
+01:45:11.878 --> 01:45:16.438
+<v LOKESH S .>This is actually a large address.
+This is actually a physical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/668-0
+01:45:22.318 --> 01:45:26.480
+<v LOKESH S .>So you will be having frame number and we
+will be having offset.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/668-1
+01:45:26.480 --> 01:45:30.706
+<v LOKESH S .>So what will happen like it will add it,
+we have logical address,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/668-2
+01:45:30.706 --> 01:45:34.483
+<v LOKESH S .>in a logical address,
+we have page number and then others.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/668-3
+01:45:34.483 --> 01:45:38.645
+<v LOKESH S .>So it generates the register,
+then it will identify the physical</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/668-4
+01:45:38.645 --> 01:45:40.758
+<v LOKESH S .>address, then it will be mapping.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/669-0
+01:45:41.958 --> 01:45:50.282
+<v LOKESH S .>So where actually the process stores,
+for example, P0, P2, P3, and P4,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/669-1
+01:45:50.282 --> 01:45:55.558
+<v LOKESH S .>so it will store the process in the
+address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/670-0
+01:45:57.798 --> 01:46:01.923
+<v LOKESH S .>So a primary primarily in any virtual
+memory system,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/670-1
+01:46:01.923 --> 01:46:08.148
+<v LOKESH S .>the operating system like it stores the
+mapping of physical address and logical</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/670-2
+01:46:08.148 --> 01:46:13.751
+<v LOKESH S .>address with help of a page table.
+So that physical address and logical</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/670-3
+01:46:13.751 --> 01:46:17.798
+<v LOKESH S .>address which commonly known as a page
+table where.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/671-0
+01:46:18.198 --> 01:46:22.456
+<v LOKESH S .>It translate okay,
+GPU tryly translate into the physical</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/671-1
+01:46:22.456 --> 01:46:28.358
+<v LOKESH S .>address so that it helps this package
+page table and so on. So the page table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/672-0
+01:46:31.798 --> 01:46:36.926
+<v LOKESH S .>Provides corresponding frame number,
+so which frame number that we let the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/672-1
+01:46:36.926 --> 01:46:40.140
+<v LOKESH S .>address is stored.
+So based upon that we have,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/672-2
+01:46:40.140 --> 01:46:43.558
+<v LOKESH S .>so there is interconnection between the
+physical.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/673-0
+01:46:45.558 --> 01:46:49.950
+<v LOKESH S .>We will be having physical physical layer
+and then logical layer,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/673-1
+01:46:49.950 --> 01:46:55.140
+<v LOKESH S .>then the translate loop plus A buffer so
+that you will be getting the address</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/673-2
+01:46:55.140 --> 01:46:59.798
+<v LOKESH S .>frame of the system. Okay, we have here.
+So this is a logical memory.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/674-0
+01:47:03.238 --> 01:47:04.598
+<v LOKESH S .>Yes, sir, bhaji ke mantri.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/675-0
+01:47:06.438 --> 01:47:10.155
+<v LOKESH S .>My page zero, page one, page 2,
+page 3 here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/675-1
+01:47:10.155 --> 01:47:15.771
+<v LOKESH S .>There's a logical so the pages like the
+pages wherever it is there.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/675-2
+01:47:15.771 --> 01:47:21.718
+<v LOKESH S .>This is the page table number.
+So P1 stores okay P1 this is a page one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/676-0
+01:47:24.438 --> 01:47:25.158
+<v LOKESH S .>Page 2.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/677-0
+01:47:26.958 --> 01:47:32.093
+<v LOKESH S .>Page 3 and page 4. OK,
+so page one shows at the second portion</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/677-1
+01:47:32.093 --> 01:47:33.478
+<v LOKESH S .>you can see here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/684-0
+01:48:08.758 --> 01:48:09.638
+<v LOKESH S .>So.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/685-0
+01:48:11.038 --> 01:48:15.642
+<v LOKESH S .>You can see page one is stored in the
+second location,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/685-1
+01:48:15.642 --> 01:48:21.752
+<v LOKESH S .>page 2 is stored in the 6th location,
+page 3 stored in the 8th location,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/685-2
+01:48:21.752 --> 01:48:24.598
+<v LOKESH S .>and page 4 stored in 4th location.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/686-0
+01:48:25.798 --> 01:48:28.956
+<v LOKESH S .>So, likewise,
+page table maintains this like a page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/686-1
+01:48:28.956 --> 01:48:30.838
+<v LOKESH S .>table maintains address in the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/687-0
+01:48:35.238 --> 01:48:36.078
+<v LOKESH S .>Main table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/688-0
+01:48:38.118 --> 01:48:38.798
+<v LOKESH S .>Tour sender.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/690-0
+01:48:40.678 --> 01:48:47.241
+<v LOKESH S .>Address in the facial so this is through
+this I can access or I can manage it does</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/690-1
+01:48:47.241 --> 01:48:53.645
+<v LOKESH S .>not happen directly it does based upon
+the TLB like translation look as a buffer</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/690-2
+01:48:53.645 --> 01:48:59.101
+<v LOKESH S .>or we will call TBR. Okay,
+so like from a logical memory you will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/690-3
+01:48:59.101 --> 01:49:00.998
+<v LOKESH S .>adding the offset value.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/691-0
+01:49:02.278 --> 01:49:05.501
+<v LOKESH S .>In offset value and we'll be connecting
+it. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/691-1
+01:49:05.501 --> 01:49:10.658
+<v LOKESH S .>so this is the way we'll be mapping the
+physical address and then offset value.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/691-2
+01:49:10.658 --> 01:49:13.558
+<v LOKESH S .>Okay,
+so we'll call this as a frame numbers.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/692-0
+01:49:14.998 --> 01:49:17.318
+<v LOKESH S .>It is called as a frame numbers.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/693-0
+01:49:21.798 --> 01:49:23.198
+<v LOKESH S .>Do you have any doubt here?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/694-0
+01:49:32.718 --> 01:49:38.007
+<v LOKESH S .>Logical memory you have fixed size pages,
+physical memory also you have fixed size</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/694-1
+01:49:38.007 --> 01:49:42.340
+<v LOKESH S .>frames and a physical memory you will
+have fixed size frames. Okay,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/694-2
+01:49:42.340 --> 01:49:47.629
+<v LOKESH S .>so these are all the frame numbers. Okay,
+these are all the frame numbers which we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/694-3
+01:49:47.629 --> 01:49:50.688
+<v LOKESH S .>have here.
+So these based upon these numbers we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/694-4
+01:49:50.688 --> 01:49:52.918
+<v LOKESH S .>allocate face table source mapping.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/695-0
+01:49:53.238 --> 01:49:56.598
+<v LOKESH S .>Between the virtual pages on your
+physical frames.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/696-0
+01:49:59.158 --> 01:49:59.718
+<v LOKESH S .>Any doubt?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/697-0
+01:50:04.998 --> 01:50:11.127
+<v LOKESH S .>The structure of the page table like it
+it there is a 2 different types of page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/697-1
+01:50:11.127 --> 01:50:14.881
+<v LOKESH S .>table.
+One is it stores into the main memory and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/697-2
+01:50:14.881 --> 01:50:21.086
+<v LOKESH S .>the number of entries in the page table
+it will be done like which which process</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/697-3
+01:50:21.086 --> 01:50:23.078
+<v LOKESH S .>which divides the process.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/698-0
+01:50:23.518 --> 01:50:28.609
+<v LOKESH S .>So where the page table based registers
+and its basically used to hold address</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/698-1
+01:50:28.609 --> 01:50:32.218
+<v LOKESH S .>for page table.
+So each process has its own independent</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/698-2
+01:50:32.218 --> 01:50:35.698
+<v LOKESH S .>page table.
+So what we can do is we can use a certain</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/698-3
+01:50:35.698 --> 01:50:40.983
+<v LOKESH S .>structuring technique for the page table.
+So we will be using hierarchical paging</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/698-4
+01:50:40.983 --> 01:50:45.558
+<v LOKESH S .>approach or we will be having hash table,
+hash page table or inverter.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/700-0
+01:50:46.038 --> 01:50:53.515
+<v LOKESH S .>So there are 3 different applications
+where there like we can use specific</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/700-1
+01:50:53.515 --> 01:50:59.596
+<v LOKESH S .>entries in a hash table or we can use a
+inverted hash table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/700-2
+01:50:59.596 --> 01:51:05.478
+<v LOKESH S .>So first test like when we take the first
+test hierarchal.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/701-0
+01:51:06.358 --> 01:51:06.918
+<v LOKESH S .>PT.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/702-0
+01:51:11.158 --> 01:51:14.598
+<v LOKESH S .>So hierarchal paging primarily divide.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/703-0
+01:51:17.158 --> 01:51:18.118
+<v LOKESH S .>Web page.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/704-0
+01:51:20.638 --> 01:51:24.518
+<v LOKESH S .>Table in multiple numbers.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/705-0
+01:51:29.718 --> 01:51:31.318
+<v LOKESH S .>Into multiple levels.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/707-0
+01:51:33.158 --> 01:51:36.271
+<v LOKESH S .>So that when we divide into multiple
+levels,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/707-1
+01:51:36.271 --> 01:51:40.490
+<v LOKESH S .>I can able to store a certain set of
+pages in one one level,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/707-2
+01:51:40.490 --> 01:51:43.742
+<v LOKESH S .>and like the subproteins are in another
+level,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/707-3
+01:51:43.742 --> 01:51:48.791
+<v LOKESH S .>another subproteins are in another level.
+So I will be having hierarchy,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/707-4
+01:51:48.791 --> 01:51:51.558
+<v LOKESH S .>so divides the page table into multiple.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/708-0
+01:51:51.678 --> 01:51:56.830
+<v LOKESH S .>Levels that is the one part.
+The next is like hash page table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/708-1
+01:51:56.830 --> 01:52:03.617
+<v LOKESH S .>So hash page table primarily helps you to
+use the hash function to create a locate</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/708-2
+01:52:03.617 --> 01:52:08.278
+<v LOKESH S .>the page table so that we already you may
+study in your.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/709-0
+01:52:10.438 --> 01:52:17.718
+<v LOKESH S .>Data sector hashing.
+So you'll be having 012 up to 9 for exam.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/710-0
+01:52:19.398 --> 01:52:23.600
+<v LOKESH S .>You'll be having something you'll be
+having here,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/710-1
+01:52:23.600 --> 01:52:27.718
+<v LOKESH S .>so you'll use hash function is equal to
+key mod.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/711-0
+01:52:29.558 --> 01:52:34.937
+<v LOKESH S .>Table size. For example,
+I want to store 55 mod 10 is equal to 5</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/711-1
+01:52:34.937 --> 01:52:41.308
+<v LOKESH S .>remainder so it will be stored 5 it will
+be stored in the sorry 5 it will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/711-2
+01:52:41.308 --> 01:52:45.115
+<v LOKESH S .>stored in the physical location.
+For example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/711-3
+01:52:45.115 --> 01:52:48.838
+<v LOKESH S .>then let I use 1010 mod 10 is equal to
+zero.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/712-0
+01:52:49.318 --> 01:52:54.936
+<v LOKESH S .>So tenant will be stored in the. Okay,
+so likewise we can use hash so it helps</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/712-1
+01:52:54.936 --> 01:52:56.998
+<v LOKESH S .>you to perform hash function.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/713-0
+01:52:59.398 --> 01:53:01.558
+<v LOKESH S .>Hash function.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/714-0
+01:53:02.958 --> 01:53:04.518
+<v LOKESH S .>To locate.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/715-0
+01:53:07.238 --> 01:53:08.158
+<v LOKESH S .>Page number.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/716-0
+01:53:10.598 --> 01:53:12.358
+<v LOKESH S .>Locate the page numbers.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/717-0
+01:53:15.638 --> 01:53:21.202
+<v LOKESH S .>So inverted page table,
+it gently maintains the physical frames</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/717-1
+01:53:21.202 --> 01:53:26.678
+<v LOKESH S .>rather than the separate entries at each
+virtual page. OK, so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/718-0
+01:53:31.238 --> 01:53:33.318
+<v LOKESH S .>Maintains the entries.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/719-0
+01:53:34.998 --> 01:53:40.208
+<v LOKESH S .>Based on the physical frame,
+so we will be having physical frame based</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/719-1
+01:53:40.208 --> 01:53:44.758
+<v LOKESH S .>upon a physical frame only,
+to mean based on physical frames.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-0
+01:53:50.678 --> 01:53:55.916
+<v LOKESH S .>So based on physical strengths and say it
+will do instead of having separate</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-1
+01:53:55.916 --> 01:53:59.045
+<v LOKESH S .>address.
+So we will have quickly we will walk</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-2
+01:53:59.045 --> 01:54:02.310
+<v LOKESH S .>through what exactly the hierarchal page
+table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-3
+01:54:02.310 --> 01:54:05.508
+<v LOKESH S .>So as soon as hierarchal page table as I
+said,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-4
+01:54:05.508 --> 01:54:10.474
+<v LOKESH S .>it divides the page table into multiple
+levels. OK, so like for example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/721-5
+01:54:10.474 --> 01:54:12.038
+<v LOKESH S .>if I want to give some.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/722-0
+01:54:13.558 --> 01:54:18.518
+<v LOKESH S .>Example for this,
+like how the IRSU page table looks.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/723-0
+01:54:21.878 --> 01:54:24.918
+<v LOKESH S .>For example, I have a logical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/724-0
+01:54:28.518 --> 01:54:29.638
+<v LOKESH S .>Logical address.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/725-0
+01:54:32.118 --> 01:54:41.283
+<v LOKESH S .>So I have page one, page 2, page 3,
+and DD is a page offset.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/725-1
+01:54:41.283 --> 01:54:44.438
+<v LOKESH S .>So B is the D is the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/726-0
+01:54:46.438 --> 01:54:47.478
+<v LOKESH S .>Page accept.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/727-0
+01:54:49.638 --> 01:54:54.648
+<v LOKESH S .>Okay, now what happened?
+It maintains a different level,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/727-1
+01:54:54.648 --> 01:54:56.758
+<v LOKESH S .>so it have this as a T1.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/728-0
+01:54:58.438 --> 01:55:08.468
+<v LOKESH S .>This is P1 it is outer table then P1 has
+sub table called P2 and P2 have a sub</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/728-1
+01:55:08.468 --> 01:55:10.118
+<v LOKESH S .>table called.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/729-0
+01:55:15.078 --> 01:55:17.758
+<v LOKESH S .>Okay,
+so this is out we call as outer table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/730-0
+01:55:19.798 --> 01:55:20.598
+<v LOKESH S .>Outer table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/731-0
+01:55:24.758 --> 01:55:26.438
+<v LOKESH S .>This is called as inner.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/732-0
+01:55:30.998 --> 01:55:31.958
+<v LOKESH S .>Inner table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/733-0
+01:55:37.398 --> 01:55:38.278
+<v LOKESH S .>Inner table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/734-0
+01:55:39.398 --> 01:55:43.878
+<v LOKESH S .>So there is outer table, Sir,
+this is page of page table that's it</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/734-1
+01:55:43.878 --> 01:55:48.759
+<v LOKESH S .>multiple page tables are query.
+So it helps you to do out of translation</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/734-2
+01:55:48.759 --> 01:55:53.373
+<v LOKESH S .>for 2 levels of tab in paging
+architecture where it does the logical</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/734-3
+01:55:53.373 --> 01:55:58.722
+<v LOKESH S .>address where it have a outer page table
+where you will be having page pages of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/734-4
+01:55:58.722 --> 01:56:01.798
+<v LOKESH S .>multiple page tables,
+so different levels of.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/735-0
+01:56:02.678 --> 01:56:07.247
+<v LOKESH S .>Paging page tables,
+it will be appear that is called as</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/735-1
+01:56:07.247 --> 01:56:12.469
+<v LOKESH S .>hierarchical page table.
+So it adds the address space broken by</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/735-2
+01:56:12.469 --> 01:56:14.998
+<v LOKESH S .>multiple tables in this system.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/736-0
+01:56:20.838 --> 01:56:23.278
+<v LOKESH S .>Any doubt, paratha vegetable.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/737-0
+01:56:29.478 --> 01:56:34.381
+<v LOKESH S .>So we here you can see there are 2 level
+page tablets.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/737-1
+01:56:34.381 --> 01:56:38.838
+<v LOKESH S .>So I have mentioned the 2 levels.
+So for example.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/738-0
+01:56:42.958 --> 01:56:47.878
+<v LOKESH S .>So we have P1 and we have P2 comma R7.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/739-0
+01:56:50.118 --> 01:56:54.838
+<v LOKESH S .>We have P1 and we have P2,
+so P1 is an outer.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/740-0
+01:56:56.038 --> 01:56:57.158
+<v LOKESH S .>It's the first.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/742-0
+01:57:05.958 --> 01:57:07.158
+<v LOKESH S .>I can look up.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/744-0
+01:57:09.998 --> 01:57:15.646
+<v LOKESH S .>And the final is like offset.
+So like the page table number consists</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/744-1
+01:57:15.646 --> 01:57:22.113
+<v LOKESH S .>consists of 12 bits and the page offset
+consists of some 10 bits. For example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/744-2
+01:57:22.113 --> 01:57:27.598
+<v LOKESH S .>the page number consists of 22 bits and
+page offset contents like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/745-0
+01:57:28.278 --> 01:57:35.208
+<v LOKESH S .>10 bits and page numbers for individual
+link may consists of 12 bits and page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/745-1
+01:57:35.208 --> 01:57:42.049
+<v LOKESH S .>offset it consists of 10 bits. Okay,
+so now we need to find the logical link</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/745-2
+01:57:42.049 --> 01:57:46.758
+<v LOKESH S .>so P1 10 and then P2 or 10 like the
+offset value so.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/746-0
+01:57:46.798 --> 01:57:50.594
+<v LOKESH S .>Based upon this,
+we are adjusting P1 have 12 and P2 is</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/746-1
+01:57:50.594 --> 01:57:55.424
+<v LOKESH S .>stay and offset value is stay.
+So P1 in P1 is an index into the outer</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/746-2
+01:57:55.424 --> 01:58:00.255
+<v LOKESH S .>page table and P2 indicates the
+displacement of the inner page table.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/746-3
+01:58:00.255 --> 01:58:05.638
+<v LOKESH S .>So you will be within the page table that
+you will be nothing as I said like.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/747-0
+01:58:09.558 --> 01:58:11.718
+<v LOKESH S .>So you have a system.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/748-0
+01:58:16.278 --> 01:58:17.238
+<v LOKESH S .>We have a system.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/749-0
+01:58:20.278 --> 01:58:26.858
+<v LOKESH S .>So you have a system so you will be
+having like this is a page table for P1</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/749-1
+01:58:26.858 --> 01:58:33.611
+<v LOKESH S .>then from this we will be having a P2.
+So likewise you will be having forward</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/749-2
+01:58:33.611 --> 01:58:39.758
+<v LOKESH S .>mapped page table will be having a
+forward mapped page table so which.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/750-0
+01:58:39.878 --> 01:58:43.158
+<v LOKESH S .>Show you the address translation scheme
+at 2:00 different levels.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/751-0
+01:58:44.758 --> 01:58:46.758
+<v LOKESH S .>Any doubt in the structure of the
+vegetable?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/752-0
+01:58:53.638 --> 01:58:57.621
+<v LOKESH S .>So there are different levels like it is
+not only like 2 levels,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/752-1
+01:58:57.621 --> 01:59:02.584
+<v LOKESH S .>we have 3 different levels. So we have P1,
+P2, P3 or we have level one, level 2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/752-2
+01:59:02.584 --> 01:59:07.608
+<v LOKESH S .>level 3 or level zero, level one, level 2.
+Like this, we have a different levels.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/752-3
+01:59:07.608 --> 01:59:11.958
+<v LOKESH S .>So why primarily if I want to add,
+why we required a different levels?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/753-0
+01:59:12.038 --> 01:59:15.739
+<v LOKESH S .>So this is the word diagram I've already
+drawn here.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/753-1
+01:59:15.739 --> 01:59:21.115
+<v LOKESH S .>Like you can see T1 T1's data outer page
+table and P2's inner page table and</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/753-2
+01:59:21.115 --> 01:59:26.212
+<v LOKESH S .>problem. OK, so do we can have 3 levels?
+Yes, we can have 3 levels. Why?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/753-3
+01:59:26.212 --> 01:59:31.798
+<v LOKESH S .>Because in case of in pages in case if we
+have a very large virtual data space.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/754-0
+01:59:32.278 --> 01:59:36.565
+<v LOKESH S .>Okay, so we require enormous space shape.
+Okay, for example,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/754-1
+01:59:36.565 --> 01:59:42.186
+<v LOKESH S .>if I want to divide into different levels,
+the address spaces I can divide into</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/754-2
+01:59:42.186 --> 01:59:48.089
+<v LOKESH S .>smaller session and I make the page table
+allocations manageable like around 4 KB I</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/754-3
+01:59:48.089 --> 01:59:53.640
+<v LOKESH S .>have I can use around 4096 bytes I can
+use and my offset it will be log base 2</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/754-4
+01:59:53.640 --> 01:59:55.678
+<v LOKESH S .>of 4092 so it will be like a.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/755-0
+01:59:55.798 --> 02:00:01.552
+<v LOKESH S .>1212 offset that I can able to create so
+that what happens when we do that cases</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/755-1
+02:00:01.552 --> 02:00:06.809
+<v LOKESH S .>like can clearly create router level,
+inner table and level one, level 2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/755-2
+02:00:06.809 --> 02:00:10.645
+<v LOKESH S .>level 3. OK,
+many of the 64 bit operating system uses</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/755-3
+02:00:10.645 --> 02:00:13.558
+<v LOKESH S .>multi level page table. Now we are using.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/756-0
+02:00:14.518 --> 02:00:19.078
+<v LOKESH S .>Most cases we will be using 64 bit
+logical address space like 64 bit</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/756-1
+02:00:19.078 --> 02:00:24.034
+<v LOKESH S .>operating system so it support large
+virtual address space without require</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/756-2
+02:00:24.034 --> 02:00:28.660
+<v LOKESH S .>anonymous or continuous base table
+because it is divided divided into</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/756-3
+02:00:28.660 --> 02:00:33.021
+<v LOKESH S .>different expert levels. OK,
+so that what happens when we when we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/756-4
+02:00:33.021 --> 02:00:35.598
+<v LOKESH S .>divide that into appropriate divisions.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/757-0
+02:00:35.718 --> 02:00:41.306
+<v LOKESH S .>So simply we can create a different
+levels like we can create a level one,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/757-1
+02:00:41.306 --> 02:00:44.808
+<v LOKESH S .>level 2,
+level 3 frames by using other similar</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/757-2
+02:00:44.808 --> 02:00:50.918
+<v LOKESH S .>approach that what we have we can have.
+So we can create level one for level one.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/758-0
+02:00:52.438 --> 02:00:56.504
+<v LOKESH S .>Level 2,
+level 3 and it will be next list will be</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/758-1
+02:00:56.504 --> 02:01:02.278
+<v LOKESH S .>frames. Okay, so L1, L2, then we have L3,
+then only we will be having.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/759-0
+02:01:04.278 --> 02:01:05.598
+<v LOKESH S .>Frames, OK.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/760-0
+02:01:10.678 --> 02:01:16.540
+<v LOKESH S .>So likewise you can create hash table
+also. So like this is level one, level 2,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/760-1
+02:01:16.540 --> 02:01:21.229
+<v LOKESH S .>level 3, so level one,
+level 2 and level 3 and then offset. OK,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/760-2
+02:01:21.229 --> 02:01:25.478
+<v LOKESH S .>so this is also we can create the page
+table effectively.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/761-0
+02:01:27.558 --> 02:01:30.874
+<v LOKESH S .>So I will start hash table from the next
+session.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/761-1
+02:01:30.874 --> 02:01:36.245
+<v LOKESH S .>So I will just start hash table or like
+structure of the page table on same page</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/761-2
+02:01:36.245 --> 02:01:40.157
+<v LOKESH S .>lead to overview.
+So we have some 18 slides more regarding</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/761-3
+02:01:40.157 --> 02:01:44.003
+<v LOKESH S .>memory management.
+I will start from the structure of the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/761-4
+02:01:44.003 --> 02:01:47.318
+<v LOKESH S .>page table then we will complete we will
+need to.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/763-0
+02:01:47.678 --> 02:01:53.771
+<v LOKESH S .>Go with the page replacement. Okay,
+so what are the topics that like pending</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/763-1
+02:01:53.771 --> 02:01:58.518
+<v LOKESH S .>is like we will have we will go for place
+page replacement?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/764-0
+02:02:03.238 --> 02:02:04.358
+<v LOKESH S .>The rock painting.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/765-0
+02:02:05.958 --> 02:02:13.129
+<v LOKESH S .>For CS 8,
+so CS 8 will start like phase replacement</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/765-1
+02:02:13.129 --> 02:02:16.438
+<v LOKESH S .>will work on so we have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/766-0
+02:02:19.358 --> 02:02:24.038
+<v LOKESH S .>We have LRU, we have optimal.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/767-0
+02:02:26.518 --> 02:02:32.038
+<v LOKESH S .>Optimal pH replacement algorithm.
+So that part we will discuss. So then the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/768-0
+02:02:34.438 --> 02:02:35.478
+<v LOKESH S .>Then we will have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/769-0
+02:02:40.678 --> 02:02:46.403
+<v LOKESH S .>From independent part okay only the pay
+only page replacement okay structure of</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/769-1
+02:02:46.403 --> 02:02:51.771
+<v LOKESH S .>the page we will quickly start we
+complete the page replacement so then we</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/769-2
+02:02:51.771 --> 02:02:57.066
+<v LOKESH S .>go then we will have very quick look on
+the problems that what we solved.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/769-3
+02:02:57.066 --> 02:03:01.718
+<v LOKESH S .>Okay so that is important part like quick
+revision we will have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/770-0
+02:03:03.718 --> 02:03:04.118
+<v LOKESH S .>Week.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/771-0
+02:03:06.078 --> 02:03:09.318
+<v LOKESH S .>Revision will do, so revision is on MIPS.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/772-0
+02:03:11.798 --> 02:03:12.678
+<v LOKESH S .>PPI.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/773-0
+02:03:13.798 --> 02:03:16.598
+<v LOKESH S .>Then CMAD.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/774-0
+02:03:18.598 --> 02:03:19.078
+<v LOKESH S .>Like the.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/775-0
+02:03:21.798 --> 02:03:29.258
+<v LOKESH S .>Ambrods law, then we have scheduling,
+scheduling also we have some problem</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/775-1
+02:03:29.258 --> 02:03:32.838
+<v LOKESH S .>scheduling, scheduling we will have.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/776-0
+02:03:35.718 --> 02:03:36.438
+<v LOKESH S .>Problems.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/777-0
+02:03:37.798 --> 02:03:45.279
+<v LOKESH S .>So we'll solve some problems.
+So this is all about panel session 8 next</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/777-1
+02:03:45.279 --> 02:03:45.798
+<v LOKESH S .>week.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/778-0
+02:03:48.358 --> 02:03:50.118
+<v LOKESH S .>Do you have any doubt as of now?</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/779-0
+02:03:55.078 --> 02:03:57.792
+<v LOKESH S .>So we will continue with this.
+I will share the PPT,</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/779-1
+02:03:57.792 --> 02:04:01.069
+<v LOKESH S .>whatever we completed,
+I will update contest session 6 and then</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/779-2
+02:04:01.069 --> 02:04:01.478
+<v LOKESH S .>7 and 8.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/780-0
+02:04:08.278 --> 02:04:12.318
+<v LOKESH S .>If you have any doubt as of now,
+just stop sharing. Thank you.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/781-0
+02:04:21.878 --> 02:04:25.433
+<v LOKESH S .>Thank you, Mendla. So,
+like I request all of you to join the</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/781-1
+02:04:25.433 --> 02:04:28.114
+<v LOKESH S .>next session.
+We will be happy with revision.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/781-2
+02:04:28.114 --> 02:04:30.678
+<v LOKESH S .>It helps you for your mid term
+examination.</v>
+
+26905159-5225-4b6d-b3bf-8441662d71c4/782-0
+02:04:33.758 --> 02:04:34.598
+<v LOKESH S .>Thank you all.</v>

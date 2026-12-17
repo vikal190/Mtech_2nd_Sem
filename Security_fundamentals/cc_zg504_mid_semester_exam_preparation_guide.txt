@@ -1,0 +1,147 @@
+================================================================================
+CC ZG504: SECURITY FUNDAMENTALS FOR CLOUD
+MID-SEMESTER EXAM SCOPE, INSTRUCTOR HIGHLIGHTS & PREPARATION CHECKLIST
+================================================================================
+
+1. MID-SEMESTER EXAM SCOPE & FORMAT (FROM HANDOUT & .VTT RECORDINGS)
+--------------------------------------------------------------------------------
+- Exam Format: Closed Book (2 hours, 30% weightage) — no notes, slides, or reference books allowed.
+- Exact Syllabus Cutoff: Modules 1–4 (Sessions 1–7) are included. Instructor Shuchi Sethi explicitly clarified in the Lecture 6 recording (-5.vtt) that Session 8 (Serverless & PYQ practice) is EXCLUDED from the Mid-Sem.
+- Coding Questions: None. The instructor confirmed there will be no Python/C programming questions.
+- Expected Question Styles:
+  1. IAM JSON Policy Evaluation: Given a Resource-Based Policy JSON and an Identity-Based IAM Policy JSON, determine if an action is allowed/denied or identify security flaws.
+  2. Architecture Threat Assessment: Given a cloud architecture diagram/configuration (similar to Challenge 1 in Session 3), identify cryptographic, IAM, or network flaws and recommend remediations.
+  3. Case Study & Audit Analysis: Break down real breaches (Capital One, Star Health, Tesla) or audit artifacts against IAM/CIS/NIST rules.
+  4. Conceptual & Protocol Comparisons: Compare access control models, federation flows (SAML vs. OAuth vs. OIDC), and scanning paradigms.
+
+
+2. HIGH-PRIORITY "EXAM HOTSPOTS" FLAGGED BY THE INSTRUCTOR
+--------------------------------------------------------------------------------
+Across the .vtt recordings and lecture decks, the instructor repeatedly emphasized these specific areas as highly likely to appear on the exam:
+
+* DAC vs. MAC & SELinux ("Part of your mid-sem for sure"):
+  - Emphasized at the end of Session 6 (-5.vtt).
+  - Understand how Discretionary Access Control (DAC, owner-controlled via chmod) differs from Mandatory Access Control (MAC, system-wide policy via SELinux contexts user:role:type that even a compromised root process cannot bypass).
+  - Know SELinux modes: Enforcing, Permissive, Disabled.
+  - Know why `setenforce 0` is bad practice compared to writing a policy rule with `audit2allow`.
+
+* The Capital One Breach (2019) — Deep-Dive Chain & Fixes:
+  - Covered in both Session 1 and Session 6 (-5.vtt).
+  - Memorize the exact failure chain:
+    1. Misconfigured ModSecurity WAF acting as a transparent proxy (SSRF vulnerability).
+    2. Attacker queried EC2 Instance Metadata Service IMDSv1 (169.254.169.254) via unauthenticated GET to steal temporary STS credentials (AccessKeyId, SecretAccessKey, SessionToken).
+    3. Over-privileged IAM role (WAF-Role) violated Least Privilege (NIST AC-6 / CIS AWS 1.16) with s3:ListAllMyBuckets and s3:GetObject across 700+ S3 buckets.
+    4. Bearer tokens were portable outside AWS (missing aws:SourceIp / aws:SourceVpc conditions), and exfiltration went undetected for 117 days because S3 Data Events were disabled in CloudTrail (NIST AU-6).
+  - Key Fixes: Enforce IMDSv2 requiring session tokens (CIS AWS 5.6), scope down IAM roles, add IP/VPC condition keys, and enable S3 data-plane logging.
+
+* Baselines, CIS Benchmarks & Golden Images ("This is important"):
+  - Flagged in -5.vtt.
+  - Know why default vendor images are insecure (open ports, unused services like CUPS printing).
+  - Know CIS Level 1 (essential baseline hardening, minimal impact) vs. CIS Level 2 (defense-in-depth for high security, potential usability/performance impact).
+  - Golden Image workflow: "Harden once, deploy many" -> Verify via vuln scan & config audit -> SHA checksum check & digital signing/attestation -> Auto Scaling fleet -> Set expiry dates -> Re-bake on new CVE rather than patching live VMs in place (immutable infrastructure).
+
+* Non-Human Identities & PAM Controls ("Important class"):
+  - Flagged in -5.vtt.
+  - Service accounts, API keys, and IAM roles cannot use MFA and carry the same blast radius as human admins.
+  - Memorize the 4 core PAM controls:
+    1. Principle of Least Privilege
+    2. Human MFA
+    3. Mandatory Session Monitoring & Recording (especially for third-party database vendors per RBI guidelines)
+    4. Periodic Access Reviews
+
+* IAM Audit Rules (IAM-01 to IAM-10) & SOC 2 Reports:
+  - Covered in -4.vtt.
+  - Know the difference between SOC 2 Type I (point-in-time) vs. Type II (over an audit period).
+  - Know how to spot violations of:
+    - IAM-01: Root account MFA & no root access keys; no daily use.
+    - IAM-02: Universal human MFA.
+    - IAM-03: Principle of Least Privilege (no *:* wildcards).
+    - IAM-04: No shared accounts (unique named identities).
+    - IAM-05: Temporary role tokens vs. hardcoded static keys.
+    - IAM-06: 90-day key rotation / 45-day unused key deletion.
+    - IAM-07: Strong password policy (14+ chars, complexity, history).
+    - IAM-08: Joiner-Mover-Leaver (revoke within 24 hours).
+    - IAM-09: Periodic access reviews (at least quarterly).
+    - IAM-10: Comprehensive audit logging (all regions, integrity validation, 12-month retention).
+
+* Entitlement Management vs. Authorization ("Important knowing the exact definition"):
+  - Flagged in -4.vtt.
+  - Entitlement: Describes the specific resources or data an identity is allocated or owns (managed via catalogs, access packages, and periodic attestation).
+  - Authorization: The active enforcement rule or policy that grants or denies permission to perform an action on those resources.
+
+* IAM JSON Policy Evaluation & Architecture Assessment:
+  - Explicitly cited by the instructor in -5.vtt as exam question formats.
+  - Practice reading JSON policy blocks (Version, Statement, Sid, Effect, Principal, Action, Resource, Condition).
+  - Distinguish Identity-Based Policies (attached to users/roles; no Principal block) from Resource-Based Policies (attached to S3/KMS/SQS; requires a Principal block).
+
+
+3. MASTER PREPARATION CHECKLIST (SESSIONS 1–7)
+--------------------------------------------------------------------------------
+
+MODULE 1: CLOUD SECURITY FOUNDATIONS (SESSIONS 1 & 2)
+[ ] Shared Responsibility Model (SRM): Distinguish "Security OF the Cloud" (CSP: physical facilities, hypervisors/Nitro, host network) vs. "Security IN the Cloud" (Customer: guest OS, patching, IAM, data, network config) across IaaS, PaaS, and SaaS.
+[ ] CIA Triad in Cloud: Practical mechanisms for Confidentiality, Integrity (e.g., HMAC verification), and Availability (e.g., SYN flood / DDoS).
+[ ] Core Cloud Security Platforms:
+    - CSPM (posture/misconfigurations, e.g., AWS Config, Wiz)
+    - CWPP (workload/runtime protection, e.g., AWS Inspector, CrowdStrike)
+    - CASB (SaaS visibility & real-time DLP, e.g., Zscaler, Netskope)
+    - CIEM (entitlement/least-privilege analysis, e.g., IAM Access Analyzer)
+    - CNAPP (unified code-to-runtime platform)
+[ ] Top Cloud Threats & Real-World Breaches:
+    - Capital One (2019): WAF SSRF + IMDSv1 + over-privileged S3 IAM role.
+    - Star Health Insurance (2024): Stolen credentials + IDOR (sequential claim_id without server-side object authorization) + missing API rate limiting (7.24 TB leaked).
+    - Tesla Cryptojacking: Unauthenticated public Kubernetes dashboard exposing plaintext AWS keys.
+    - Parler vs. AWS: Legal enforceability of Acceptable Use Policies (AUP) in cloud contracts.
+[ ] Threat Modeling & Frameworks:
+    - DFDs & Trust Boundaries: Identifying external exposure and privilege transitions.
+    - STRIDE: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege — plus cloud-native mitigations (mTLS, RBAC, OPA Gatekeeper, audit logs).
+    - PASTA & DREAD: Business-centric simulation (PASTA) vs. 5-factor risk scoring (DREAD).
+    - LINDDUN (Privacy Threat Modeling): Linkability, Identifiability, Non-repudiation, Detectability, Disclosure of information, Unawareness, Non-compliance.
+[ ] 4 Cs of Cloud-Native Security & Scanning Paradigms:
+    - 4 Cs: Cloud Infrastructure, Cluster, Container, Code.
+    - Scanning Paradigms: Agentless (EBS snapshot parsing, e.g., Wiz/Orca), Agent-Based (kernel syscall daemon, e.g., Qualys/Nessus), and Build/Pipeline Shift-Left (SAST/IaC/container scanning, e.g., Trivy, Semgrep).
+
+MODULE 2: IDENTITY, ENTITLEMENT & ACCESS MANAGEMENT (SESSIONS 3, 4 & 5)
+[ ] IAM Foundations & Authentication: Identification vs. Authentication vs. Authorization; 3 factors (Something You Know, Have, Are); MFA trade-offs (SMS SIM-swapping risk vs. TOTP vs. Hardware Tokens vs. Biometrics); Passwordless (Biometrics, Magic Links).
+[ ] NIST SP 800-63B Password Guidance: Complex passwords without arbitrary periodic forced expiration (which causes predictable patterns like Cloud2026!).
+[ ] AWS Identity & Governance Services: Compare IAM (single-account permissions), RAM (cross-account resource sharing), AWS Organizations / SCPs (multi-account guardrails), Cognito (external B2C/CIAM users), IAM Identity Center / SSO (workforce SSO), and Directory Service (managed Active Directory).
+[ ] IAM Policies & Privilege Escalation: Identity-based vs. Resource-based JSON policies; how iam:AttachUserPolicy allows privilege escalation to AdministratorAccess; basic OPA Rego policy evaluation (default allow = false).
+[ ] Federated Identities & Use Cases: Web-based/Social federation, Enterprise federation, and Cross-domain B2B federation; SSO, B2B collaboration, and CIAM (consent withdrawal / DPDP compliance).
+[ ] Federation Protocols & Tokens:
+    - Kerberos: Intra-organization SSO using KDC, TGT (kinit), and Service Tickets (kvno, klist) — not for public internet/cloud.
+    - SAML 2.0: XML-based assertions between IdP and SP; Golden SAML attack (forging assertions via stolen federation signing certificate, e.g., SolarWinds).
+    - OAuth 2.0: Authorization framework (scoped tokens, no password sharing); know all 4 grant types:
+      1. Authorization Code Grant (with PKCE)
+      2. Implicit Grant (deprecated in OAuth 2.1)
+      3. Resource Owner Password Credentials Grant
+      4. Client Credentials Grant (M2M / microservices)
+    - OpenID Connect (OIDC) & JWT: Identity layer on top of OAuth 2.0 using JSON Web Tokens (Header.Payload.Signature, base64url encoded, RS256 signed, claims like iss, sub, aud, iat).
+[ ] PAM, Entitlement Management & IAM Audits: PAM features (JIT access, password vaulting, session recording, MFA); Entitlement vs. Authorization; 10 Auditor Rules (IAM-01 to IAM-10); regulatory mandates (GLBA, SOX 404, DORA, NIS2, GDPR Art. 32, HIPAA, NYDFS, RBI Master Directions).
+
+MODULE 3: CLOUD INFRASTRUCTURE SECURITY (SESSIONS 6 & 7)
+[ ] Compute Hardening & Baselines: Single-purpose servers (PCI DSS requirement), disabling unused virtual hardware (floppy/USB to prevent VM escape like VENOM) and unused ports/services, hypervisor isolation, and SSH hardening (disable root login, key-based auth, AllowUsers/AllowGroups, Bastion/Jump hosts).
+[ ] Access Control Models (Session 7 Priority): DAC vs. MAC (SELinux) — contexts/labels, Targeted policy, Enforcing vs. Permissive vs. Disabled modes.
+[ ] Patch Management & Golden Images: Dev -> QA -> Prod patch workflow; Immutable Infrastructure pipeline (Base OS -> Harden -> Scan & Sign -> Golden Image -> Auto Scaling fleet -> Re-bake on new CVE).
+[ ] Configuration Management & IaC: Configuration drift prevention; Ansible (agentless, YAML playbooks, idempotent, static vs. dynamic inventory — NASA WESTPrime case study) vs. Terraform (HCL declarative provisioning, multi-region replication).
+[ ] Runtime Observability (eBPF vs. LKM): How eBPF Verifier dry-runs bytecode to prevent null-pointer crashes/infinite loops before JIT compilation (used by Falco for syscall security monitoring and Cilium for container networking/firewalls), compared to unsafe traditional Linux Kernel Modules (LKMs).
+[ ] Application Security & Firewalls: OWASP Top 10 (SQLi, XSS, Broken Access Control, SSRF, DDoS); hiding origin servers behind CDNs, API Gateways (auth, throttling/rate limiting); Firewall types by filtering (Stateless/NACL, Stateful/Security Groups, Circuit-level, Application Proxy, NGFW, Layer-7 WAF) and by deployment (Network, Host-based, Cloud-native, FWaaS).
+[ ] Network Layer Security (Covered in Session 7): VPC segmentation (public vs. private subnets, NACLs vs. Security Groups), Host/Network IDS & IPS, and secure network access (VPN vs. Zero Trust Network Access [ZTNA]).
+
+MODULE 4: SECURING MICROSERVICES & CONTAINERS (COVERED BRIEFLY IN SESSION 7)
+[ ] Theoretical Concepts: Microservices architecture patterns, container & orchestration security risks (exposed dashboards, unpatched base images, container breakout), and secure container/microservices design principles (image scanning/signing, least-privilege RBAC, network policies, service mesh mTLS).
+
+
+4. QUICK HIGH-YIELD DRILLS BEFORE EXAM DAY
+--------------------------------------------------------------------------------
+1. Practice "Challenge 1" (Session 3, Slide 36 — Encrypted Microservices Threat Assessment):
+   - Network flaw: Internet users have a direct HTTP Request arrow bypassing WAF/CloudFront and API Gateway straight to Amazon EventBridge (unencrypted HTTP + perimeter bypass).
+   - IAM flaw: User Profile Lambda has overly broad wildcard permissions (kms:*, s3:*) violating Least Privilege.
+   - Cryptographic / Secrets flaws: Legacy Data Archiver Lambda uses a hardcoded App Key in secrets and writes to an unencrypted EBS Volume snapshot, while the S3 bucket uses only the default S3 master key instead of a Customer-Managed Key (KEY_A) for sensitive PII.
+
+2. Memorize Key Distinction Tables:
+   - Stateless (NACL) vs. Stateful (Security Group) Firewalls
+   - DAC vs. MAC (SELinux)
+   - SAML 2.0 vs. OAuth 2.0 vs. OpenID Connect (OIDC)
+   - Agentless vs. Agent-based vs. Build/Pipeline Scanning
+   - CSPM vs. CWPP vs. CASB vs. CIEM vs. CNAPP
+================================================================================
